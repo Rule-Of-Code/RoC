@@ -198,7 +198,7 @@ export class DeploymentValidationUtilities {
           if (contentValidator(content)) {
             return { found: true, filePath };
           }
-        } catch (_error) {
+        } catch {
           // Continue checking other files if one fails
           continue;
         }
@@ -242,7 +242,7 @@ export class DeploymentValidationUtilities {
           if (patterns.some(pattern => pattern.test(content))) {
             return { found: true, filePath };
           }
-        } catch (_error) {
+        } catch {
           // Continue checking other files if one fails
           continue;
         }

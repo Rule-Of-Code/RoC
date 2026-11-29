@@ -104,7 +104,7 @@ export class PerformanceValidationChecker {
             hasLighthouseScript
           );
         }
-      } catch (_error) {
+      } catch {
         // Ignore JSON parsing errors
       }
     }
@@ -171,7 +171,7 @@ export class PerformanceValidationChecker {
       return Object.values(projects).some((project: unknown) =>
         this.hasProjectBudgets(project as Record<string, unknown>)
       );
-    } catch (_error) {
+    } catch {
       return false;
     }
   }
@@ -222,7 +222,7 @@ export class PerformanceValidationChecker {
             HEALTH_FILE_NAME.test(PathOperations.getBasename(filePath)) ||
             servesHealthRoute(filePath)
         );
-      } catch (_error) {
+      } catch {
         return false;
       }
     };

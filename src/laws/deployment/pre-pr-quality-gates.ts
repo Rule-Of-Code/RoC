@@ -128,7 +128,7 @@ export class PrePrQualityGatesLaw {
         const deps =
           ProjectTypeDetectorValidation.getProjectDependencies(projectRoot);
         hasHuskyInPackageJson = deps.husky !== undefined;
-      } catch (_error) {
+      } catch {
         // Skip if can't read dependencies
       }
     }
@@ -224,7 +224,7 @@ export class PrePrQualityGatesLaw {
     try {
       const content = FileUtils.readFile(gitlabCiPath, { encoding: 'utf8' });
       return /only.*master|only.*main|protected/i.test(content);
-    } catch (_error) {
+    } catch {
       // Skip if can't read file
       return false;
     }
@@ -316,7 +316,7 @@ export class PrePrQualityGatesLaw {
         if (/pull_request|pr/i.test(content)) {
           hasPRValidation = true;
         }
-      } catch (_error) {
+      } catch {
         // Skip if can't read file
       }
     }

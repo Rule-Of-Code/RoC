@@ -97,7 +97,7 @@ export class BuildValidationChecker {
         projectRoot,
         _context?.config ?? ConfigFileUtils.getMinimalDefaultConfig()
       );
-    } catch (_error) {
+    } catch {
       // Ignore file system errors
       testFiles = 0;
     }
@@ -132,7 +132,7 @@ export class BuildValidationChecker {
           }
         }
       }
-    } catch (_error) {
+    } catch {
       // Ignore JSON parsing errors - return empty array
       return [];
     }
@@ -189,7 +189,7 @@ export class BuildValidationChecker {
           }
         }
       }
-    } catch (_error) {
+    } catch {
       // Ignore JSON parsing errors
     }
 

@@ -218,7 +218,7 @@ export class TestCoverageAnalyzerValidationPatterns {
             qualityMetrics
           );
         }
-      } catch (_error) {
+      } catch {
         filesWithoutTests++;
       }
     });

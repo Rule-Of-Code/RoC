@@ -113,7 +113,7 @@ export class TestStructureAnalyzerValidationPatterns {
             TestStructureAnalyzerConfiguration.hasSharedState(content),
           poorTestNames: this.countPoorTestNames(content),
         });
-      } catch (_error) {
+      } catch {
         resolve(TestStructureAnalyzerConfiguration.getDefaultAnalysisResult());
       }
     });

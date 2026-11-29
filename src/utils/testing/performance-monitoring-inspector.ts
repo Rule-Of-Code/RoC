@@ -47,7 +47,7 @@ export class PerformanceMonitoringInspector {
       ];
 
       tools.push(...monitoringLibs.filter(lib => allDeps[lib]));
-    } catch (_error) {
+    } catch {
       // Ignore errors
     }
 

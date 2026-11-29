@@ -82,7 +82,7 @@ export class TestConfigurationInspector {
         if (packageJson.jest) {
           configFiles.push('package.json (jest config)');
         }
-      } catch (_error) {
+      } catch {
         // Ignore parsing errors
       }
     }
@@ -112,7 +112,7 @@ export class TestConfigurationInspector {
 
         const extractedScripts = this.extractTestScripts(packageJson);
         scripts.push(...extractedScripts);
-      } catch (_error) {
+      } catch {
         // Ignore parsing errors
       }
     }
@@ -144,7 +144,7 @@ export class TestConfigurationInspector {
         this.extractTestingLibraries(packageJson, allDeps);
       frameworks.push(...extractedFrameworks);
       devDependencies.push(...extractedDevDeps);
-    } catch (_error) {
+    } catch {
       // Ignore parsing errors
     }
 

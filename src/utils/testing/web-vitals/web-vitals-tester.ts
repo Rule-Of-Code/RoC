@@ -93,7 +93,7 @@ export class WebVitalsTester {
           tools.push(lib);
         }
       }
-    } catch (_error) {
+    } catch {
       // Ignore dependency reading errors
     }
   }
@@ -123,7 +123,7 @@ export class WebVitalsTester {
             metrics.push(config.message);
           }
         }
-      } catch (_error) {
+      } catch {
         // Ignore file read errors
       }
     }

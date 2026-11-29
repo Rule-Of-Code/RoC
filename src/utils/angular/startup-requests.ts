@@ -28,6 +28,7 @@ import type { LawRequirement } from '../../types/enhanced-law.types';
 import { decoratorObject } from '../ionic/angular-components';
 import type { TsxSource } from '../react/tsx-source';
 import { codeExcerpt } from '../code-excerpt';
+import { redactSecrets } from '../security/secret-matches';
 
 /** HttpClient methods that send a request. */
 const HTTP_METHODS = new Set([
@@ -204,7 +205,8 @@ function thisMember(ts: typeof TS, expression: TS.Expression): string | null {
 function describe(source: TsxSource, node: TS.Expression | undefined): string {
   if (!node) return '?';
   const ts = source.ts;
-  if (ts.isStringLiteralLike(node)) return `'${node.text}'`;
+  // A literal is quoted whole, not cut, but through the same redaction.
+  if (ts.isStringLiteralLike(node)) return `'${redactSecrets(node.text)}'`;
   return codeExcerpt(node.getText(source.sourceFile));
 }
 

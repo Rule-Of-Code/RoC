@@ -12,12 +12,18 @@
 import fs from 'fs';
 import path from 'path';
 
+import { StartupRequestFanOutLaw } from '../../src/checkers/client-deploy-laws/startup-request-fan-out';
 import { ProxyTargetKeepsOriginHostLaw } from '../../src/checkers/edge-deploy-laws/proxy-target-keeps-origin-host';
 import { EnvironmentSecurityEnforcementLaw } from '../../src/checkers/security-laws/environment-security-enforcement';
 import { codeExcerpt } from '../../src/utils/code-excerpt';
 import { FileUtils } from '../../src/utils/file-utils';
 import { redactSecrets } from '../../src/utils/security/secret-matches';
-import { ctx, project, removeProjects } from '../checkers/toolkit-fixture';
+import {
+  ctx,
+  manifest,
+  project,
+  removeProjects,
+} from '../checkers/toolkit-fixture';
 import { makeTempDir } from '../helpers/temp-dirs';
 
 afterAll(removeProjects);
@@ -172,5 +178,57 @@ describe('the hardcoded-URL finding keeps the secret-shaped part out', () => {
         'Hardcoded URL detected: https://api.example.dev/v1?page=2'
       ),
     ]);
+  });
+});
+
+describe('Startup Request Fan-Out quotes a literal URL with its secret-shaped part redacted', () => {
+  const page = (first: string): string =>
+    [
+      "import { Component, OnInit, inject } from '@angular/core';",
+      "import { HttpClient } from '@angular/common/http';",
+      "@Component({ selector: 'app-profile', template: '<p>profile</p>' })",
+      'export class ProfilePage implements OnInit {',
+      '  private http = inject(HttpClient);',
+      '  ngOnInit(): void {',
+      `    this.http.get('${first}').subscribe();`,
+      "    this.http.get('/api/stats').subscribe();",
+      "    this.http.get('/api/friends').subscribe();",
+      "    this.http.get('/api/badges').subscribe();",
+      "    this.http.post('/api/seen', {}).subscribe();",
+      "    this.http.get('/api/feed').subscribe();",
+      '  }',
+      '}',
+    ].join('\n');
+  const run = (first: string) =>
+    StartupRequestFanOutLaw.check(
+      ctx(
+        project({
+          'package.json': manifest({
+            '@angular/core': '20.0.0',
+            '@angular/common': '20.0.0',
+          }),
+          'src/app/profile.page.ts': page(first),
+        })
+      )
+    );
+
+  it('a key in the query of a literal URL is redacted; the verdict and the counts are the same', () => {
+    const plain = run('/api/part1?page=2');
+    const keyed = run(`/api/part1?api_key=${INVENTED}`);
+    expect(keyed.passed).toBe(plain.passed);
+    expect(keyed.violations).toHaveLength(plain.violations?.length ?? 0);
+    expect(keyed.violationDetails).toHaveLength(
+      plain.violationDetails?.length ?? 0
+    );
+    const text = JSON.stringify([keyed.violations, keyed.violationDetails]);
+    expect(text).toContain("'/api/part1?api_key=<redacted>'");
+    expect(text).not.toContain(INVENTED);
+  });
+
+  it('a literal URL without such a part is quoted as before (control)', () => {
+    const result = run('/api/me');
+    const text = JSON.stringify([result.violations, result.violationDetails]);
+    expect(text).toContain("'/api/me'");
+    expect(text).toContain("'/api/stats'");
   });
 });

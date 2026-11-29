@@ -44,7 +44,7 @@ export class BuildEnvironmentAnalyzerValidation {
         encoding: fileConfig.encoding,
       });
       packageJson = JSON.parse(packageContent);
-    } catch (_error) {
+    } catch {
       // A Python service has no package.json — that is not a parse ERROR, and
       // "Error parsing package.json" is a claim about a file they never wrote.
       // Their build system is a PEP 517 backend or a container image.
@@ -266,7 +266,7 @@ export class BuildEnvironmentAnalyzerValidation {
           hasEnvironmentDetection = true;
           break;
         }
-      } catch (_error) {
+      } catch {
         continue;
       }
     }
@@ -359,7 +359,7 @@ export class BuildEnvironmentAnalyzerValidation {
           suggestions.push(suggestionMessages.useEnvArgs);
           suggestions.push(suggestionMessages.multiStage);
         }
-      } catch (_error) {
+      } catch {
         violations.push(violationMessages.readDockerfile);
       }
     }
@@ -383,7 +383,7 @@ export class BuildEnvironmentAnalyzerValidation {
           suggestions.push(suggestionMessages.useEnvFile);
           suggestions.push(suggestionMessages.separateServices);
         }
-      } catch (_error) {
+      } catch {
         violations.push(violationMessages.readDockerCompose);
       }
     }

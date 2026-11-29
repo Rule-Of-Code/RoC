@@ -84,7 +84,7 @@ export class GitHookPatterns {
     try {
       const files = FileSystemOperations.readDirectory(hooksDir);
       return files.filter(f => !f.name.endsWith('.sample')).map(f => f.name);
-    } catch (_error) {
+    } catch {
       return [];
     }
   }
@@ -149,7 +149,7 @@ export class GitHookPatterns {
         content.includes('sample') &&
         content.length < GitHookPatterns.SAMPLE_HOOK_MAX_LENGTH
       );
-    } catch (_error) {
+    } catch {
       return false;
     }
   }
@@ -169,7 +169,7 @@ export class GitHookPatterns {
         // If we can read it, assume it's properly set up
         FileSystemOperations.readDirectory(hooksDir);
         return true;
-      } catch (_error) {
+      } catch {
         return false;
       }
     }

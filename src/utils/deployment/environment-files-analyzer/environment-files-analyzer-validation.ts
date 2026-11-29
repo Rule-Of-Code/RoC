@@ -70,7 +70,7 @@ export class EnvironmentFilesAnalyzerValidation {
         const content = FileUtils.readFile(file, readConfig);
         const keys = this.extractConfigurationKeys(content);
         fileConfigs[PathOperations.getBasename(file)] = keys;
-      } catch (_error) {
+      } catch {
         // Skip unreadable files
       }
     }
@@ -263,7 +263,7 @@ export class EnvironmentFilesAnalyzerValidation {
         if (isIgnored) {
           hasEnvInGit = false;
         }
-      } catch (_error) {
+      } catch {
         // Can't read .gitignore
       }
     }

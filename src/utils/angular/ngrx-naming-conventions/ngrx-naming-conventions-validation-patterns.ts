@@ -71,7 +71,7 @@ export class NgRxNamingConventionsValidationPatterns {
         violations,
         suggestions
       );
-    } catch (_error) {
+    } catch {
       // Skip files that can't be read
     }
   }

@@ -284,7 +284,7 @@ export class NgRxMemoizationValidationPatterns extends AngularConfigurationBase 
       // Apply all component validation checks
       this.validateMultipleSubscriptions(analysis, fileName, suggestions);
       this.validateUnsubscribedSelectors(analysis, fileName, suggestions);
-    } catch (_error) {
+    } catch {
       // Skip files that can't be read
     }
   }

@@ -168,7 +168,7 @@ export class ProjectTypeDetectorValidation {
     try {
       const dependencies = this.getProjectDependencies(projectRoot);
       return dependencies['@angular/core'] ?? null;
-    } catch (_error) {
+    } catch {
       return null;
     }
   }
@@ -183,7 +183,7 @@ export class ProjectTypeDetectorValidation {
       const dependencies = this.getProjectDependencies(projectRoot);
 
       return patterns.dependencies.some(dep => dep in dependencies);
-    } catch (_error) {
+    } catch {
       return false;
     }
   }
@@ -284,7 +284,7 @@ export class ProjectTypeDetectorValidation {
 
       // tsconfig.json is JSONC — comments and trailing commas are valid.
       return FileSystemOperations.readJsoncFile(tsConfigPath);
-    } catch (_error) {
+    } catch {
       return null;
     }
   }
@@ -376,7 +376,7 @@ export class ProjectTypeDetectorValidation {
     try {
       const packageJson = FileSystemOperations.readJsonFile(packageJsonPath);
       return { exists: true, content: packageJson };
-    } catch (_error) {
+    } catch {
       return { exists: false };
     }
   }

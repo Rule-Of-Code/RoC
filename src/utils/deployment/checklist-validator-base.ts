@@ -125,7 +125,7 @@ export class ChecklistValidatorBase {
         missingConcerns,
         missingAdvisedConcerns,
       };
-    } catch (_error) {
+    } catch {
       return this.buildEmptyChecklistResult();
     }
   }

@@ -24,11 +24,9 @@ export class ProjectLicenseAnalyzerValidation extends LicensingValidationBase {
     const scoringConfig = ProjectLicenseAnalyzerConfiguration.getScoringConfig(
       {}
     );
-    const {
-      violations,
-      suggestions,
-      score: _initialScore,
-    } = this.initializeValidation(scoringConfig.baseScore);
+    const { violations, suggestions } = this.initializeValidation(
+      scoringConfig.baseScore
+    );
     const messages = ProjectLicenseAnalyzerConfiguration.getViolationMessages(
       {}
     );

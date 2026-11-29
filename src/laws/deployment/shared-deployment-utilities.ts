@@ -113,11 +113,7 @@ export class DeploymentValidationUtilities {
     suggestions: string[];
     scoreDeduction: number;
   } {
-    const {
-      violations,
-      suggestions,
-      scoreDeduction: _scoreDeduction,
-    } = this.initializeDeploymentValidation();
+    const { violations, suggestions } = this.initializeDeploymentValidation();
     let scoreDeduction = 0;
 
     const checklistStatus = checklistValidator(projectRoot, config);

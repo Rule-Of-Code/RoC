@@ -137,10 +137,10 @@ export class NoSecretsInCodeLaw {
       );
     }
     // The advice once per kind of pattern found in the file, as before.
-    for (const _kind of new Set(matches.map(match => match.kind))) {
+    new Set(matches.map(match => match.kind)).forEach(() => {
       params.suggestions.push(
         ...SecretManagementAnalyzer.getSecretManagementRecommendations()
       );
-    }
+    });
   }
 }

@@ -114,11 +114,11 @@ export class EnvironmentVariablesLaw {
       );
     }
     // The advice once per kind of pattern found in the file, as before.
-    for (const _kind of new Set(matches.map(match => match.kind))) {
+    new Set(matches.map(match => match.kind)).forEach(() => {
       suggestions.push(
         ...SecretManagementAnalyzer.getSecretManagementRecommendations()
       );
       suggestions.push(`Move secrets from ${envFile} to environment variables`);
-    }
+    });
   }
 }

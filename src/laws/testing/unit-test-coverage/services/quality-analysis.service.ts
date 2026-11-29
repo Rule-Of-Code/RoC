@@ -79,7 +79,7 @@ export class UnitTestCoverageQualityAnalysisService {
         isGoodQuality: hasProperStructure,
         hasIsolationIssues,
       };
-    } catch (_error) {
+    } catch {
       return {
         isGoodQuality: false,
         hasIsolationIssues: false,

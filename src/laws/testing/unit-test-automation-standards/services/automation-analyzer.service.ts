@@ -63,7 +63,7 @@ export class UnitTestAutomationStandardsAnalyzerService {
         const testScript = scripts?.test ?? scripts?.['test:unit'] ?? '';
         hasParallelization =
           UnitTestAutomationStandardsConstants.hasParallelization(testScript);
-      } catch (_error) {
+      } catch {
         // Handle parsing errors
       }
     }

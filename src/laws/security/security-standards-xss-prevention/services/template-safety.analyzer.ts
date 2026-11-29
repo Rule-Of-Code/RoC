@@ -33,7 +33,7 @@ export class TemplateSafetyAnalyzer {
         for (const { message } of detectedPatterns) {
           violations.push(`${message} in ${relativePath}`);
         }
-      } catch (_error) {
+      } catch {
         // Continue with other files
       }
     }

@@ -21,6 +21,7 @@
 
 import type * as TS from 'typescript';
 import type { TsxSource } from '../react/tsx-source';
+import { redactSecrets } from '../security/secret-matches';
 
 /** Characters of a call or a command quoted in a finding. */
 export const QUOTE_LENGTH = 80;
@@ -108,9 +109,9 @@ export class UpstreamUrlScan {
     );
   }
 
+  /** The node's source as quoted in a finding: secret-shaped parts redacted, one line, cut. */
   private text(node: TS.Node): string {
-    return node
-      .getText(this.source.sourceFile)
+    return redactSecrets(node.getText(this.source.sourceFile))
       .replace(/\s+/g, ' ')
       .slice(0, QUOTE_LENGTH);
   }

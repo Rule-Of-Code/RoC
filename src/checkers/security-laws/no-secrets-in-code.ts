@@ -16,6 +16,7 @@ import { PathOperations } from '../../utils/path-operations';
 import { SecretManagementAnalyzer } from '../../utils/security/secret-management';
 import {
   describeSecretMatch,
+  SECRET_PATTERNS,
   secretMatches,
   type SecretPattern,
 } from '../../utils/security/secret-matches';
@@ -24,7 +25,7 @@ import { SecurityLawBase } from './security-law-base';
 interface ScanParams {
   violations: string[];
   suggestions: string[];
-  secretPatterns: SecretPattern[];
+  secretPatterns: readonly SecretPattern[];
   safePatterns: RegExp[];
 }
 
@@ -32,43 +33,6 @@ export class NoSecretsInCodeLaw {
   static check(context: LawCheckContext): LawResult {
     const violations: string[] = [];
     const suggestions: string[] = [];
-
-    // More comprehensive secret patterns
-    const secretPatterns: SecretPattern[] = [
-      {
-        kind: 'api key assignment',
-        pattern: /api[_-]?key\s*[=:]\s*["'][^"']{10,}["']/gi,
-      },
-      {
-        kind: 'password assignment',
-        pattern: /password\s*[=:]\s*["'][^"']{5,}["']/gi,
-      },
-      {
-        kind: 'secret assignment',
-        pattern: /secret\s*[=:]\s*["'][^"']{10,}["']/gi,
-      },
-      {
-        kind: 'token assignment',
-        pattern: /token\s*[=:]\s*["'][^"']{20,}["']/gi,
-      },
-      {
-        kind: 'private key assignment',
-        pattern: /private[_-]?key\s*[=:]\s*["'][^"']{20,}["']/gi,
-      },
-      {
-        kind: 'access token assignment',
-        pattern: /access[_-]?token\s*[=:]\s*["'][^"']{20,}["']/gi,
-      },
-      { kind: 'bearer token', pattern: /bearer\s+[a-zA-Z0-9_-]{20,}/gi },
-      // Specific service patterns
-      { kind: 'Google API key', pattern: /AIza[0-9A-Za-z\\-_]{35}/gi },
-      { kind: 'OpenAI key', pattern: /sk-[a-zA-Z0-9]{20,50}/gi },
-      { kind: 'GitHub token', pattern: /ghp_[a-zA-Z0-9]{36}/gi },
-      {
-        kind: 'Slack token',
-        pattern: /xoxb-[0-9]{12}-[0-9]{12}-[a-zA-Z0-9]{24}/gi,
-      },
-    ];
 
     // Safe patterns to ignore
     const safePatterns = [
@@ -94,7 +58,7 @@ export class NoSecretsInCodeLaw {
         this.scanFileForSecrets(content, file, context, {
           violations,
           suggestions,
-          secretPatterns,
+          secretPatterns: SECRET_PATTERNS,
           safePatterns,
         });
       } catch (_error) {

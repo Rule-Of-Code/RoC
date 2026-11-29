@@ -13,6 +13,7 @@
  * that such a call later receives in the same function.
  */
 
+import { redactSecrets } from '../security/secret-matches';
 import { QUOTE_LENGTH, type UpstreamCall } from './proxy-target';
 
 const URLJOIN = /\burljoin\s*\(/g;
@@ -192,7 +193,7 @@ export function pythonUpstreamCalls(text: string): UpstreamCall[] {
           : 'not-request';
     calls.push({
       line: index + 1,
-      input: url.replace(/\s+/g, ' ').slice(0, QUOTE_LENGTH),
+      input: redactSecrets(url).replace(/\s+/g, ' ').slice(0, QUOTE_LENGTH),
       verdict,
     });
   }

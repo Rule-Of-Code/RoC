@@ -86,7 +86,7 @@ export class BranchGovernanceLaw extends GitLawBase {
           `Branch "${currentBranch}" has no upstream yet — push with -u when ready`
         );
       }
-    } catch (_error) {
+    } catch {
       suggestions.push('Unable to check remote tracking status');
     }
 
@@ -155,7 +155,7 @@ export class BranchGovernanceLaw extends GitLawBase {
             `Feature branch has ${commitCount} commits ahead of its base (max ${maxCommits}) - consider breaking into smaller branches`,
           ]
         : [];
-    } catch (_error) {
+    } catch {
       // Non-critical check, continue
       return [];
     }

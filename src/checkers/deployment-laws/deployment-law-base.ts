@@ -101,7 +101,7 @@ export class DeploymentLawBase extends LawBase {
         hasProperCaching:
           content.includes('COPY package') && content.includes('RUN npm'),
       };
-    } catch (_error) {
+    } catch {
       return { hasDockerfile: false };
     }
   }

@@ -234,7 +234,7 @@ export class CommitSizeControlLaw extends GitLawBase {
             'Update .gitmessage template to encourage atomic commits'
           );
         }
-      } catch (_error) {
+      } catch {
         // Continue if template can't be read
       }
     }
@@ -289,7 +289,7 @@ export class CommitSizeControlLaw extends GitLawBase {
       if (!hasValidation) {
         suggestions.push('Add commit size validation to pre-commit hook');
       }
-    } catch (_error) {
+    } catch {
       // Continue if hook can't be read
     }
   }
@@ -324,7 +324,7 @@ export class CommitSizeControlLaw extends GitLawBase {
           'Add commit validation scripts using husky or similar tools'
         );
       }
-    } catch (_error) {
+    } catch {
       // Continue if package.json can't be parsed
     }
   }
@@ -358,7 +358,7 @@ export class CommitSizeControlLaw extends GitLawBase {
       if (!hasSizeValidation) {
         suggestions.push('Add PR size validation to GitHub Actions workflows');
       }
-    } catch (_error) {
+    } catch {
       // Continue if workflows can't be read
     }
   }
@@ -369,7 +369,7 @@ export class CommitSizeControlLaw extends GitLawBase {
       return ['diff', 'size', 'lines changed'].some(keyword =>
         workflowContent.includes(keyword)
       );
-    } catch (_error) {
+    } catch {
       return false;
     }
   }

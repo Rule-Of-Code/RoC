@@ -57,7 +57,7 @@ export class ZeroToleranceStrictLaw extends CodeQualityLawBase {
     try {
       this.checkTypeScriptConfig(projectRoot, violations, details);
       if (ts) this.checkFiles(ts, projectRoot, tsFiles, violations, details);
-    } catch (_error) {
+    } catch {
       violations.push('Error performing zero tolerance checks');
     }
 

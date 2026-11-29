@@ -113,7 +113,7 @@ export class CommitDescriptionStandardsLaw extends GitLawBase {
           }
         }
       });
-    } catch (_error) {
+    } catch {
       violations.push(
         'Could not analyze commit descriptions (git repository required)'
       );

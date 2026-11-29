@@ -122,7 +122,7 @@ export class ErrorHandlingCompletenessLaw extends CodeQualityLawBase {
             }))
           );
         }
-      } catch (_error) {
+      } catch {
         // Continue if file can't be read
       }
     }
@@ -307,7 +307,7 @@ export class ErrorHandlingCompletenessLaw extends CodeQualityLawBase {
             fullPath
           );
           if (registersGlobalHandler(ts, source)) return true;
-        } catch (_error) {
+        } catch {
           // Continue if file can't be read
         }
       }
@@ -328,7 +328,7 @@ export class ErrorHandlingCompletenessLaw extends CodeQualityLawBase {
       try {
         const { source } = readSource(ts, FileUtils.readFile(file), file);
         return registersGlobalHandler(ts, source) || wrapsCliParse(ts, source);
-      } catch (_error) {
+      } catch {
         return false;
       }
     });

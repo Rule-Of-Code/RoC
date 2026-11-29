@@ -112,7 +112,7 @@ export class CommitMessageStandardsLaw extends GitLawBase {
           );
         }
       });
-    } catch (_error) {
+    } catch {
       violations.push(
         'Could not analyze commit messages (git repository required)'
       );

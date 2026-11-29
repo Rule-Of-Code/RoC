@@ -62,11 +62,14 @@ const countIn = async (
       : 0;
 };
 
+// The counted TODOs say "Sprint 9999": the law marks a sprint stale by the
+// weeks since 2024-12-01 on today's date, and "Sprint 99" turned stale on
+// 2026-11-29, which changed the message these tests read.
 describe('TODO markers: comments of tracked files only', () => {
   it('counts a TODO in a TypeScript line comment (control)', async () => {
     expect(
       await countIn({
-        'src/a.ts': '// TODO (Sprint 99): ship it\nexport const a = 1;\n',
+        'src/a.ts': '// TODO (Sprint 9999): ship it\nexport const a = 1;\n',
       })
     ).toBe(1);
   });
@@ -91,7 +94,7 @@ describe('TODO markers: comments of tracked files only', () => {
   it('counts a TODO on the second line of a CSS block comment', async () => {
     const css = [
       '/* Elevation is a token.',
-      '   TODO (Sprint 99): move to generated output */',
+      '   TODO (Sprint 9999): move to generated output */',
       '.card { margin: 0; }',
       '',
     ].join('\n');
@@ -102,7 +105,7 @@ describe('TODO markers: comments of tracked files only', () => {
     const ts = [
       '/**',
       ' * Reads the config.',
-      ' * TODO (Sprint 99): cache it',
+      ' * TODO (Sprint 9999): cache it',
       ' */',
       'export const read = (): number => 1;',
       '',
@@ -114,7 +117,7 @@ describe('TODO markers: comments of tracked files only', () => {
     expect(
       await countIn({
         'src/index.html':
-          '<!-- TODO (Sprint 99): add the footer -->\n<p>x</p>\n',
+          '<!-- TODO (Sprint 9999): add the footer -->\n<p>x</p>\n',
       })
     ).toBe(1);
   });
@@ -166,7 +169,7 @@ describe('TODO markers: comments of tracked files only', () => {
     expect(
       await countIn({
         'src/a.ts':
-          '/* TODO (Sprint 99): move this to the config */\nexport const a = 1;\n',
+          '/* TODO (Sprint 9999): move this to the config */\nexport const a = 1;\n',
       })
     ).toBe(1);
   });

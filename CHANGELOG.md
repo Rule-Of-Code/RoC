@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🐛 Fixed — quoted expressions and URLs replace secret-shaped parts with `<redacted>`
+
+Laws that quote an expression or a URL in a finding keep the quote and
+replace only the parts shaped like a secret with `<redacted>`: the userinfo
+of a URL (`https://<redacted>@host/…`), the value of a query parameter whose
+name ends in key, token, secret, password, signature, sig or auth
+(`?api_key=<redacted>`), and a match of the secret patterns (the name, the
+quotes and the word "Bearer" are kept). A quote without such a part is
+unchanged, byte for byte. This applies to the expression quote shared by
+Capacitor Plugin Stub Has Contract Test, Next Open Redirect Guarded, React
+Dangerous HTML Guarded, React Href Scheme Guarded and Startup Request
+Fan-Out, to Proxy Target Keeps Origin Host
+(TypeScript and Python), and to the hardcoded-URL finding of Environment
+Security Enforcement and Environment Parity Standards. Environment Variables
+Policy and `NoSecretsInCodeLaw` now read one shared pattern table; the
+patterns are unchanged.
+
 ### 🐛 Fixed — secret findings name the file, line and kind of pattern, not the matched text
 
 Environment Variables Policy (and `NoSecretsInCodeLaw`, exported through

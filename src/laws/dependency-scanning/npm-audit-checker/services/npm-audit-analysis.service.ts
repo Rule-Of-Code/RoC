@@ -38,7 +38,7 @@ export class NpmAuditAnalysisService {
         ProjectTypeDetectorValidation.getProjectDependencies(projectRoot);
       const depResult = this.checkDependenciesForIssues(dependencies);
       ({ hasInsecureProtocols, hasWildcardVersions } = depResult);
-    } catch (_error) {
+    } catch {
       // Handle parsing errors
     }
 
@@ -96,7 +96,7 @@ export class NpmAuditAnalysisService {
       ) {
         return NpmAuditConstants.urlHasInsecureProtocol(packageJson.repository);
       }
-    } catch (_error) {
+    } catch {
       // Handle parsing errors
     }
 

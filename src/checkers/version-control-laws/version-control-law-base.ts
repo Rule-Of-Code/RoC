@@ -53,7 +53,7 @@ export class VersionControlLawBase extends LawBase {
     if (FileUtils.exists(gitConfigPath)) {
       try {
         return FileUtils.readFile(gitConfigPath);
-      } catch (_error) {
+      } catch {
         return null;
       }
     }

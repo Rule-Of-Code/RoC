@@ -202,7 +202,7 @@ export class GitHooksStandardsLaw {
             );
           }
         }
-      } catch (_error) {
+      } catch {
         suggestions.push(
           'Check package.json format for pre-commit tool configuration'
         );
@@ -246,7 +246,7 @@ export class GitHooksStandardsLaw {
             );
           }
         }
-      } catch (_error) {
+      } catch {
         // Continue if package.json can't be parsed
       }
     }

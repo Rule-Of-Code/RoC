@@ -235,7 +235,7 @@ export class ProfessionalExcellenceLaw {
             'Consider adding error tracking for enterprise monitoring'
           );
         }
-      } catch (_error) {
+      } catch {
         // Continue if package.json can't be parsed
       }
     }

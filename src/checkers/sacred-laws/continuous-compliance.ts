@@ -182,7 +182,7 @@ export class ContinuousComplianceLaw {
             'Add compliance status badges to README for transparency'
           );
         }
-      } catch (_error) {
+      } catch {
         // Continue if README can't be read
       }
     }
@@ -204,7 +204,7 @@ export class ContinuousComplianceLaw {
             'Integrate with external compliance monitoring tools (SonarCloud, Codecov)'
           );
         }
-      } catch (_error) {
+      } catch {
         // Continue if package.json can't be parsed
       }
     }

@@ -97,7 +97,7 @@ export class ReleaseTagStandardsLaw extends GitLawBase {
             'Use semantic versioning format: MAJOR.MINOR.PATCH (e.g., 1.2.3)'
           );
         }
-      } catch (_error) {
+      } catch {
         violations.push('Invalid package.json format');
         suggestions.push('Fix package.json syntax');
       }
@@ -134,7 +134,7 @@ export class ReleaseTagStandardsLaw extends GitLawBase {
       if (tags.length === 0) {
         suggestions.push('Create initial release tag: git tag v0.1.0');
       }
-    } catch (_error) {
+    } catch {
       // No tags or git command failed
       suggestions.push('Create semantic version tags for releases');
     }
@@ -197,7 +197,7 @@ export class ReleaseTagStandardsLaw extends GitLawBase {
           details.push(...this.prefixOutliers(vPrefixed, nonVPrefixed));
         }
       }
-    } catch (_error) {
+    } catch {
       // Git command failed
     }
 
@@ -270,7 +270,7 @@ export class ReleaseTagStandardsLaw extends GitLawBase {
           'Add release scripts to package.json (release, prerelease, postrelease)'
         );
       }
-    } catch (_error) {
+    } catch {
       // Continue if package.json can't be parsed
     }
 
@@ -296,7 +296,7 @@ export class ReleaseTagStandardsLaw extends GitLawBase {
               workflowContent.includes('tag') ||
               workflowContent.includes('publish')
             );
-          } catch (_error) {
+          } catch {
             return false;
           }
         });
@@ -306,7 +306,7 @@ export class ReleaseTagStandardsLaw extends GitLawBase {
             'Create GitHub Actions workflow for automated releases'
           );
         }
-      } catch (_error) {
+      } catch {
         // Continue if workflows can't be read
       }
     }

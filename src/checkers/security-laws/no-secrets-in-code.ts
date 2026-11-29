@@ -61,7 +61,7 @@ export class NoSecretsInCodeLaw {
           secretPatterns: SECRET_PATTERNS,
           safePatterns,
         });
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
         continue;
       }

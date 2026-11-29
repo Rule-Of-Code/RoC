@@ -297,7 +297,7 @@ export class BundleSizeOptimizationLaw {
         if (content.includes(this.LAZY_LOADING_KEYWORD)) {
           return true;
         }
-      } catch (_error) {
+      } catch {
         continue;
       }
     }

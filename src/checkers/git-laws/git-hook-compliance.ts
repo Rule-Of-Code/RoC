@@ -238,7 +238,7 @@ export class GitHookComplianceLaw extends GitLawBase {
               `Add shebang to ${hookFile} hook (#!/bin/sh or #!/usr/bin/env node)`
             );
           }
-        } catch (_error) {
+        } catch {
           violations.push(`Cannot access hook file: ${hookFile}`);
         }
       }
@@ -263,7 +263,7 @@ export class GitHookComplianceLaw extends GitLawBase {
           suggestions
         );
       }
-    } catch (_error) {
+    } catch {
       violations.push('Cannot read hooks directory');
       suggestions.push('Check .git/hooks directory permissions');
     }

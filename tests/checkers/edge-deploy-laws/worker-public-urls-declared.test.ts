@@ -103,6 +103,18 @@ describe('#363 — secret upload before the first deploy', () => {
     ]);
   });
 
+  it('the finding names the command up to the secret name, not what follows it on the line', () => {
+    const sh =
+      'npx wrangler secret put ORIGIN_KEY --env prod <<< "qz-invented-value-0042-xx"\nnpx wrangler deploy --env prod\n';
+    const result = check({ 'wrangler.toml': OK, 'scripts/edge.sh': sh });
+    expect(result.violations).toEqual([
+      expect.stringMatching(
+        /^scripts\/edge\.sh:1: npx wrangler secret put ORIGIN_KEY runs before the first wrangler deploy/
+      ),
+    ]);
+    expect(result.violations?.join('\n')).not.toContain('invented');
+  });
+
   it('green: deploy first, then the secret', () => {
     const sh =
       'npx wrangler deploy --env prod\nprintf %s "$K" | npx wrangler secret put ORIGIN_KEY --env prod\n';

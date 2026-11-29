@@ -22,7 +22,6 @@ import {
   flagValue,
   type FoundCommand,
 } from '../deployment/deploy-commands';
-import { QUOTE_LENGTH } from './proxy-target';
 
 export const PUBLIC_URL_KEYS = ['workers_dev', 'preview_urls'] as const;
 
@@ -109,7 +108,28 @@ export function secretUploads(text: string): SecretOrder[] {
     return {
       line: secret.line,
       verdict,
-      command: secret.text.trim().replace(/\s+/g, ' ').slice(0, QUOTE_LENGTH),
+      command: uploadLabel(secret.text),
     };
   });
+}
+
+/** A plain secret name or file argument: no quote, no redirection, no flag. */
+const PLAIN_ARGUMENT = /^[A-Za-z_][\w./-]*$/;
+
+/**
+ * A secret upload as a finding names it: the command up to the secret's name
+ * (`npx wrangler secret put ORIGIN_KEY`). What follows on the line, such as a
+ * here-string, is left out.
+ */
+function uploadLabel(text: string): string {
+  const command = text.trim().replace(/\s+/g, ' ');
+  const upload = SECRET_UPLOAD.exec(command);
+  if (!upload) return 'wrangler secret put';
+  const head = command.slice(upload.index, upload.index + upload[0].length);
+  const name =
+    command
+      .slice(upload.index + upload[0].length)
+      .trim()
+      .split(' ')[0] ?? '';
+  return PLAIN_ARGUMENT.test(name) ? `${head} ${name}` : head;
 }

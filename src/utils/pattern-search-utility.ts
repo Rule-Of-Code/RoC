@@ -17,7 +17,7 @@ export class PatternSearchUtility {
         return null;
       }
       return FileUtils.readFile(filePath, { encoding: 'utf8' });
-    } catch (_error) {
+    } catch {
       return null;
     }
   }
@@ -111,7 +111,7 @@ export class PatternSearchUtility {
         const match = pattern.exec(content);
         return match ? [match[0]] : [];
       }
-    } catch (_error) {
+    } catch {
       return [];
     }
   }

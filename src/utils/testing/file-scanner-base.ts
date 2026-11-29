@@ -33,7 +33,7 @@ export class FileScannerBase {
           results.push(fullPath);
         }
       }
-    } catch (_error) {
+    } catch {
       // Skip directories that can't be read
     }
   }
@@ -108,7 +108,7 @@ export class FileScannerBase {
         ConfigFileUtils.getMinimalDefaultConfig()
       );
       return { entries };
-    } catch (_error) {
+    } catch {
       return { entries: null };
     }
   }

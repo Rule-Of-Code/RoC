@@ -169,7 +169,7 @@ export class CoverageConfigurationInspector {
   private static readJestConfigFile(configPath: string): string | null {
     try {
       return FileUtils.readFile(configPath);
-    } catch (_error) {
+    } catch {
       return null;
     }
   }

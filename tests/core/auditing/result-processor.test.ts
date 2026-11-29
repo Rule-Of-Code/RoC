@@ -327,6 +327,35 @@ describe('AuditResultProcessor', () => {
         const exported = AuditResultProcessor.exportResults(result, 'csv');
         expect(exported).toContain('OK; all good; done');
       });
+
+      // Laws return details as a list; the export assumed a string and failed
+      // with "res.details?.replace is not a function".
+      it('writes details given as a list, one cell, commas replaced as before', () => {
+        const results = new Map<string, unknown>([
+          [
+            'law-1',
+            {
+              passed: false,
+              message: 'Issues found',
+              details: ['a.ts:1: one, two', 'b.ts:2: three'],
+            },
+          ],
+        ]);
+        const result = createMockResult({ results });
+        const exported = AuditResultProcessor.exportResults(result, 'csv');
+        expect(exported.split('\n')).toContain(
+          'law-1,FAILED,Issues found,a.ts:1: one; two; b.ts:2: three'
+        );
+      });
+
+      it('writes details given as a string as before (control)', () => {
+        const results = new Map<string, unknown>([
+          ['law-1', { passed: true, message: 'OK', details: 'x, y' }],
+        ]);
+        const result = createMockResult({ results });
+        const exported = AuditResultProcessor.exportResults(result, 'csv');
+        expect(exported.split('\n')).toContain('law-1,PASSED,OK,x; y');
+      });
     });
 
     describe('Unsupported format', () => {

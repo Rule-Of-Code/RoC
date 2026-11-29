@@ -14,15 +14,17 @@ import { FileUtils } from '../../utils/file-utils';
 import { GlobUtils } from '../../utils/glob-utils';
 import { PathOperations } from '../../utils/path-operations';
 import { SecretManagementAnalyzer } from '../../utils/security/secret-management';
+import {
+  describeSecretMatch,
+  secretMatches,
+  type SecretPattern,
+} from '../../utils/security/secret-matches';
 import { SecurityLawBase } from './security-law-base';
-
-/** Characters of a suspected secret quoted in a finding. */
-const SECRET_QUOTE_LENGTH = 30;
 
 interface ScanParams {
   violations: string[];
   suggestions: string[];
-  secretPatterns: RegExp[];
+  secretPatterns: SecretPattern[];
   safePatterns: RegExp[];
 }
 
@@ -32,19 +34,40 @@ export class NoSecretsInCodeLaw {
     const suggestions: string[] = [];
 
     // More comprehensive secret patterns
-    const secretPatterns = [
-      /api[_-]?key\s*[=:]\s*["'][^"']{10,}["']/gi,
-      /password\s*[=:]\s*["'][^"']{5,}["']/gi,
-      /secret\s*[=:]\s*["'][^"']{10,}["']/gi,
-      /token\s*[=:]\s*["'][^"']{20,}["']/gi,
-      /private[_-]?key\s*[=:]\s*["'][^"']{20,}["']/gi,
-      /access[_-]?token\s*[=:]\s*["'][^"']{20,}["']/gi,
-      /bearer\s+[a-zA-Z0-9_-]{20,}/gi,
+    const secretPatterns: SecretPattern[] = [
+      {
+        kind: 'api key assignment',
+        pattern: /api[_-]?key\s*[=:]\s*["'][^"']{10,}["']/gi,
+      },
+      {
+        kind: 'password assignment',
+        pattern: /password\s*[=:]\s*["'][^"']{5,}["']/gi,
+      },
+      {
+        kind: 'secret assignment',
+        pattern: /secret\s*[=:]\s*["'][^"']{10,}["']/gi,
+      },
+      {
+        kind: 'token assignment',
+        pattern: /token\s*[=:]\s*["'][^"']{20,}["']/gi,
+      },
+      {
+        kind: 'private key assignment',
+        pattern: /private[_-]?key\s*[=:]\s*["'][^"']{20,}["']/gi,
+      },
+      {
+        kind: 'access token assignment',
+        pattern: /access[_-]?token\s*[=:]\s*["'][^"']{20,}["']/gi,
+      },
+      { kind: 'bearer token', pattern: /bearer\s+[a-zA-Z0-9_-]{20,}/gi },
       // Specific service patterns
-      /AIza[0-9A-Za-z\\-_]{35}/gi, // Google API keys
-      /sk-[a-zA-Z0-9]{20,50}/gi, // OpenAI keys
-      /ghp_[a-zA-Z0-9]{36}/gi, // GitHub tokens
-      /xoxb-[0-9]{12}-[0-9]{12}-[a-zA-Z0-9]{24}/gi, // Slack tokens
+      { kind: 'Google API key', pattern: /AIza[0-9A-Za-z\\-_]{35}/gi },
+      { kind: 'OpenAI key', pattern: /sk-[a-zA-Z0-9]{20,50}/gi },
+      { kind: 'GitHub token', pattern: /ghp_[a-zA-Z0-9]{36}/gi },
+      {
+        kind: 'Slack token',
+        pattern: /xoxb-[0-9]{12}-[0-9]{12}-[a-zA-Z0-9]{24}/gi,
+      },
     ];
 
     // Safe patterns to ignore
@@ -138,27 +161,22 @@ export class NoSecretsInCodeLaw {
     context: LawCheckContext,
     params: ScanParams
   ): void {
-    for (const pattern of params.secretPatterns) {
-      const matches = content.match(pattern);
-      if (matches && !this.isSafePattern(matches, params.safePatterns)) {
-        const relativePath = PathOperations.getRelative(
-          context.projectRoot,
-          file
-        );
-        params.violations.push(
-          `Potential secret in ${relativePath}: ${matches[0].substring(0, SECRET_QUOTE_LENGTH)}...`
-        );
-        params.suggestions.push(
-          ...SecretManagementAnalyzer.getSecretManagementRecommendations()
-        );
-      }
+    const matches = secretMatches(
+      content,
+      params.secretPatterns,
+      params.safePatterns
+    );
+    const relativePath = PathOperations.getRelative(context.projectRoot, file);
+    for (const match of matches) {
+      params.violations.push(
+        `Potential secret in ${describeSecretMatch(relativePath, match)}`
+      );
     }
-  }
-
-  private static isSafePattern(
-    matches: string[],
-    safePatterns: RegExp[]
-  ): boolean {
-    return matches.some(match => safePatterns.some(safe => safe.test(match)));
+    // The advice once per kind of pattern found in the file, as before.
+    for (const _kind of new Set(matches.map(match => match.kind))) {
+      params.suggestions.push(
+        ...SecretManagementAnalyzer.getSecretManagementRecommendations()
+      );
+    }
   }
 }

@@ -327,11 +327,15 @@ export class AuditResultProcessor {
       const res = resUnknown as {
         passed?: boolean;
         message?: string;
-        details?: string;
+        details?: string | string[];
       };
       const status = res.passed ? 'PASSED' : 'FAILED';
       const message = res.message?.replace(/,/g, ';') ?? '';
-      const details = res.details?.replace(/,/g, ';') ?? '';
+      // Laws return details as a list: one cell, the entries joined.
+      const detailText = Array.isArray(res.details)
+        ? res.details.join('; ')
+        : res.details;
+      const details = detailText?.replace(/,/g, ';') ?? '';
       lines.push(`${id},${status},${message},${details}`);
     }
 

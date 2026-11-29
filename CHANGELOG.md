@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🐛 Fixed — secret findings name the file, line and kind of pattern, not the matched text
+
+Environment Variables Policy (and `NoSecretsInCodeLaw`, exported through
+`src/checkers/security-laws/index.ts`) printed the start of the matched text
+in a finding. A finding now reads `Potential secret found in config.ts:2: api
+key assignment — the matched text is not shown`: the file, the line and the
+kind of pattern, in the terminal, `--json`, the exports and the audit cache.
+Each match is judged on its own, one finding per line and kind, and the
+result no longer depends on the order in which files are read. A file can
+now report more than one finding where it reported one; the patterns are
+unchanged.
+
+Worker Public URLs Declared names a secret upload by its command up to the
+secret's name (`npx wrangler secret put ORIGIN_KEY`); the rest of the line is
+left out.
+
+### 🐛 Fixed — `audit --export csv` writes the file when a law returns details as a list
+
+The CSV export failed with "res.details?.replace is not a function" and wrote
+no file whenever a law returned its details as a list, which most laws do.
+The details are now joined into one cell, with commas replaced as before.
+
 ### ✨ Added — Vue guidance for Primary Locale Font Preloaded (#12)
 
 The law judges a Vue project: it reads `@font-face` from stylesheets and from

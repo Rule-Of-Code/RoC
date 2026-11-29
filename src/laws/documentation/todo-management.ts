@@ -227,7 +227,7 @@ export class TodoManagementLaw {
             searchDirectory
           );
         }
-      } catch (_error) {
+      } catch {
         // Skip directories we can't access
       }
     };
@@ -253,7 +253,7 @@ export class TodoManagementLaw {
         result.needsGitHubConversion += fileResult.needsGitHubConversion;
         result.staleTodos += fileResult.staleTodos;
         result.todoDetails.push(...fileResult.todoDetails);
-      } catch (_error) {
+      } catch {
         // Skip files we can't read
       }
     }
@@ -361,7 +361,7 @@ export class TodoManagementLaw {
           sourceFiles.push(fullPath);
         }
       }
-    } catch (_error) {
+    } catch {
       // Skip files we can't access
     }
   }

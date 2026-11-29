@@ -70,7 +70,7 @@ export class ImageOptimizationAnalyzer {
       }
 
       violations.push(ImageOptimizationConstants.VIOLATION_MESSAGE);
-    } catch (_error) {
+    } catch {
       violations.push(ImageOptimizationConstants.VIOLATION_MESSAGE);
     }
 

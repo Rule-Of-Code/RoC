@@ -160,7 +160,7 @@ export class MdFooterFooterConsistencyLaw {
       for (const filePath of markdownFiles) {
         files.push(filePath);
       }
-    } catch (_error) {
+    } catch {
       // Skip directories that can't be read
     }
   }
@@ -184,7 +184,7 @@ export class MdFooterFooterConsistencyLaw {
           const pattern = normalizeFooterPattern(footer);
           footerPatterns.push(pattern);
         }
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }
@@ -224,7 +224,7 @@ export class MdFooterFooterConsistencyLaw {
             break;
           }
         }
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }
@@ -296,7 +296,7 @@ export class MdFooterFooterConsistencyLaw {
             encoding: 'utf8',
           });
           break;
-        } catch (_error) {
+        } catch {
           // Skip if can't read template
         }
       }

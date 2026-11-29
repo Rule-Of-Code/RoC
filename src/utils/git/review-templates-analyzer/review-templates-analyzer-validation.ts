@@ -82,7 +82,7 @@ export class ReviewTemplatesAnalyzerValidation {
       if (sectionsFound < minimumSectionsRequired) {
         suggestions.push(enhancePRTemplate);
       }
-    } catch (_error) {
+    } catch {
       // Skip if can't read template
     }
   }
@@ -143,7 +143,7 @@ export class ReviewTemplatesAnalyzerValidation {
         } else if (templates.length < minimumTemplatesForMultiplicity) {
           suggestions.push(considerMultipleIssueTemplates);
         }
-      } catch (_error) {
+      } catch {
         // Skip if can't read directory
       }
     }
@@ -201,7 +201,7 @@ export class ReviewTemplatesAnalyzerValidation {
       } else if (nonCommentLines.length < minimumRulesForGranularity) {
         suggestions.push(considerGranularOwnership);
       }
-    } catch (_error) {
+    } catch {
       violations.push(errorReadingCODEOWNERS);
     }
   }

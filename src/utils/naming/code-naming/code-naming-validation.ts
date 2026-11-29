@@ -63,7 +63,7 @@ export class CodeNamingValidation {
                 .join(', ')}`
             );
           }
-        } catch (_error) {
+        } catch {
           // Skip files that can't be read
         }
       }
@@ -83,7 +83,7 @@ export class CodeNamingValidation {
 
         suggestions.push(suggestionMessages.followConventions);
       }
-    } catch (_error) {
+    } catch {
       const suggestionMessages = CodeNamingConfiguration.getSuggestionMessages(
         {}
       );

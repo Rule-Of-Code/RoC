@@ -43,7 +43,7 @@ export class FileNamingValidation {
       );
       violations.push(...directoryIssues.violations);
       suggestions.push(...directoryIssues.suggestions);
-    } catch (_error) {
+    } catch {
       const messages = FileNamingConfiguration.getNamingSuggestionMessages({});
       suggestions.push(
         messages.verifyStructure ?? 'Verify directory structure'
@@ -90,7 +90,7 @@ export class FileNamingValidation {
           }
         }
       }
-    } catch (_error) {
+    } catch {
       // Skip directories that can't be read
     }
 
@@ -194,7 +194,7 @@ export class FileNamingValidation {
           suggestions.push(...subdirAnalysis.suggestions);
         }
       }
-    } catch (_error) {
+    } catch {
       // Skip directories that can't be read
     }
 

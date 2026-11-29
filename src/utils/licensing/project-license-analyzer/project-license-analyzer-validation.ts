@@ -229,7 +229,7 @@ export class ProjectLicenseAnalyzerValidation extends LicensingValidationBase {
         determinable: false,
         fileLicense: 'Cannot determine from content',
       };
-    } catch (_error) {
+    } catch {
       return {
         consistent: false,
         determinable: false,

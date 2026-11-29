@@ -32,7 +32,7 @@ export class DependencyLicenseAnalyzer {
     // only so a broken file is reported as such.
     try {
       FileSystemOperations.readJsonFile(packageJsonPath);
-    } catch (_error) {
+    } catch {
       return {
         violations: ['Could not read package.json file'],
         suggestions: ['Check that package.json is valid JSON'],

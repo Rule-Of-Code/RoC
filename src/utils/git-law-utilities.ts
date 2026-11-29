@@ -70,7 +70,7 @@ export class GitLawUtilities {
       if (FileUtils.exists(gitIgnorePath)) {
         return FileUtils.readFile(gitIgnorePath, { encoding: 'utf8' });
       }
-    } catch (_error) {
+    } catch {
       // Silent fail
     }
     return null;
@@ -93,7 +93,7 @@ export class GitLawUtilities {
       if (FileUtils.exists(hooksPath)) {
         return FileSystemOperations.readDirectory(hooksPath).map(f => f.name);
       }
-    } catch (_error) {
+    } catch {
       // Silent fail
     }
     return [];
@@ -128,7 +128,7 @@ export class GitLawUtilities {
           }
         }
       }
-    } catch (_error) {
+    } catch {
       // Silent fail
     }
     return null;

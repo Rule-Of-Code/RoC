@@ -134,7 +134,7 @@ export class GlobUtils {
             foundFiles.push(fullPath);
           }
         }
-      } catch (_error) {
+      } catch {
         // Ignore directories we can't read
       }
     };

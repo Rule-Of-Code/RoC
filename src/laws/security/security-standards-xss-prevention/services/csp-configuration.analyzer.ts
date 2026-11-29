@@ -29,7 +29,7 @@ export class CSPConfigurationAnalyzer {
             this.validateDirectives(content, fullPath, violations);
             break;
           }
-        } catch (_error) {
+        } catch {
           // Continue checking other files
         }
       }

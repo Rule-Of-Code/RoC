@@ -44,7 +44,7 @@ export class HttpsEnforcementAnalyzer {
           'Missing HTTPS redirect configuration in firebase.json'
         );
       }
-    } catch (_error) {
+    } catch {
       // Continue
     }
 
@@ -69,7 +69,7 @@ export class HttpsEnforcementAnalyzer {
       if (!HttpsEnforcementConstants.hasHttpsConfiguration(content)) {
         violations.push('Missing SSL certificate configuration in nginx.conf');
       }
-    } catch (_error) {
+    } catch {
       // Continue
     }
 
@@ -98,7 +98,7 @@ export class HttpsEnforcementAnalyzer {
             `Non-HTTPS endpoints found in ${PathOperations.getBasename(envPath)}`
           );
         }
-      } catch (_error) {
+      } catch {
         // Continue
       }
     }

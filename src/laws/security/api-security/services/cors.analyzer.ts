@@ -47,7 +47,7 @@ export class CORSAnalyzer {
       if (!CORSConstants.hasAccessControlHeader(content)) {
         violations.push('Missing CORS headers in proxy configuration');
       }
-    } catch (_error) {
+    } catch {
       // Continue
     }
 
@@ -79,7 +79,7 @@ export class CORSAnalyzer {
       } else {
         violations.push(...this.checkHttpFunctionsForCors(content));
       }
-    } catch (_error) {
+    } catch {
       // Continue
     }
 
@@ -149,7 +149,7 @@ export class CORSAnalyzer {
             'liveness: HTTPS function missing CORS configuration'
           );
       }
-    } catch (_error) {
+    } catch {
       // Continue
     }
 
@@ -179,7 +179,7 @@ export class CORSAnalyzer {
       let content: string;
       try {
         content = FileUtils.readFile(file, { encoding: 'utf8' });
-      } catch (_error) {
+      } catch {
         continue;
       }
       // Only a file that names the module is parsed.

@@ -56,7 +56,7 @@ export class InputValidationAnalyzer {
             `${relativePath}: Potential XSS vulnerability with innerHTML`
           );
         }
-      } catch (_error) {
+      } catch {
         // Continue
       }
     }
@@ -88,7 +88,7 @@ export class InputValidationAnalyzer {
     let content: string;
     try {
       content = FileUtils.readFile(file, { encoding: 'utf8' });
-    } catch (_error) {
+    } catch {
       return false;
     }
     if (!content.includes('HttpClient')) return false;

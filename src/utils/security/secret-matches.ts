@@ -21,6 +21,78 @@ export interface SecretMatch {
   readonly kind: string;
 }
 
+/** The secret patterns: No Secrets in Code reads all, Environment Variables Policy a subset. */
+export const SECRET_PATTERNS: readonly SecretPattern[] = [
+  {
+    kind: 'api key assignment',
+    pattern: /api[_-]?key\s*[=:]\s*["'][^"']{10,}["']/gi,
+  },
+  {
+    kind: 'password assignment',
+    pattern: /password\s*[=:]\s*["'][^"']{5,}["']/gi,
+  },
+  {
+    kind: 'secret assignment',
+    pattern: /secret\s*[=:]\s*["'][^"']{10,}["']/gi,
+  },
+  {
+    kind: 'token assignment',
+    pattern: /token\s*[=:]\s*["'][^"']{20,}["']/gi,
+  },
+  {
+    kind: 'private key assignment',
+    pattern: /private[_-]?key\s*[=:]\s*["'][^"']{20,}["']/gi,
+  },
+  {
+    kind: 'access token assignment',
+    pattern: /access[_-]?token\s*[=:]\s*["'][^"']{20,}["']/gi,
+  },
+  { kind: 'bearer token', pattern: /bearer\s+[a-zA-Z0-9_-]{20,}/gi },
+  // Specific service patterns
+  { kind: 'Google API key', pattern: /AIza[0-9A-Za-z\\-_]{35}/gi },
+  { kind: 'OpenAI key', pattern: /sk-[a-zA-Z0-9]{20,50}/gi },
+  { kind: 'GitHub token', pattern: /ghp_[a-zA-Z0-9]{36}/gi },
+  {
+    kind: 'Slack token',
+    pattern: /xoxb-[0-9]{12}-[0-9]{12}-[a-zA-Z0-9]{24}/gi,
+  },
+];
+
+/** What a secret-shaped part of a quoted text is replaced with. */
+export const REDACTED = '<redacted>';
+
+/** The user and password of a URL: `scheme://user:pass@`. */
+const URL_USERINFO = /\b([a-z][a-z0-9+.-]*:\/\/)[^\s/?#@'"`]+@/gi;
+
+/** The value of a query parameter whose name ends in key, token, secret, password, signature, sig or auth. */
+const SECRET_QUERY_VALUE =
+  /([?&;][\w.-]*?(?:key|token|secret|password|signature|sig|auth)=)[^&#\s'"`)]+/gi;
+
+/** A secret pattern's match with the value replaced: the name and quotes, or "Bearer", are kept. */
+const redactMatch = (match: string): string => {
+  const bearer = /^bearer\s+/i.exec(match);
+  if (bearer) return `${bearer[0]}${REDACTED}`;
+  const quoted = /^([^"']*["'])[^"']*(["'])$/.exec(match);
+  return quoted ? `${quoted[1]}${REDACTED}${quoted[2]}` : REDACTED;
+};
+
+/**
+ * `text` with the parts shaped like a secret replaced by <redacted>: the
+ * userinfo of a URL, the value of a query parameter named like a key, token,
+ * secret, password, signature, sig or auth, and a match of SECRET_PATTERNS.
+ * A text without such a part is returned as it is. For laws that quote an
+ * expression or a URL in a finding.
+ */
+export function redactSecrets(text: string): string {
+  let out = text
+    .replace(URL_USERINFO, `$1${REDACTED}@`)
+    .replace(SECRET_QUERY_VALUE, `$1${REDACTED}`);
+  for (const { pattern } of SECRET_PATTERNS) {
+    out = out.replace(searchAll(pattern), redactMatch);
+  }
+  return out;
+}
+
 /** `pattern` with the g flag, as a new RegExp, for matchAll. */
 const searchAll = (pattern: RegExp): RegExp =>
   new RegExp(

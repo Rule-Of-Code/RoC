@@ -5,14 +5,42 @@
 
 import type { LawCheckContext, LawResult } from '../../types/law.types';
 import { FileUtils } from '../../utils/file-utils';
-import { PatternMatchingUtils } from '../../utils/pattern-matching-utils';
 import { readPublishableFiles } from '../../utils/git/git-layout';
 import { PathOperations } from '../../utils/path-operations';
 import { SecretManagementAnalyzer } from '../../utils/security/secret-management';
+import {
+  describeSecretMatch,
+  secretMatches,
+  type SecretPattern,
+} from '../../utils/security/secret-matches';
 import { SecurityLawBase } from './security-law-base';
 
-/** Characters of a suspected secret quoted in a finding. */
-const SECRET_QUOTE_LENGTH = 30;
+const SECRET_PATTERNS: readonly SecretPattern[] = [
+  {
+    kind: 'api key assignment',
+    pattern: /api[_-]?key\s*[=:]\s*["'][^"']{10,}["']/gi,
+  },
+  {
+    kind: 'password assignment',
+    pattern: /password\s*[=:]\s*["'][^"']{5,}["']/gi,
+  },
+  {
+    kind: 'secret assignment',
+    pattern: /secret\s*[=:]\s*["'][^"']{10,}["']/gi,
+  },
+  { kind: 'token assignment', pattern: /token\s*[=:]\s*["'][^"']{20,}["']/gi },
+  { kind: 'Google API key', pattern: /AIza[0-9A-Za-z\\-_]{35}/gi },
+  { kind: 'OpenAI key', pattern: /sk-[a-zA-Z0-9]{20,50}/gi },
+];
+
+/** A match these patterns find in is a placeholder, not a secret. */
+const PLACEHOLDERS: readonly RegExp[] = [
+  /YOUR_[A-Z_]+/gi,
+  /PLACEHOLDER_[A-Z_]+/gi,
+  /your-[a-z-]+/gi,
+  /<.*>/gi, // <YOUR_API_KEY>
+  /example[_-]?[a-z]*/gi,
+];
 
 export class EnvironmentVariablesLaw {
   static check(context: LawCheckContext): LawResult {
@@ -86,45 +114,18 @@ export class EnvironmentVariablesLaw {
     violations: string[],
     suggestions: string[]
   ): void {
-    const secretPatterns = [
-      /api[_-]?key\s*[=:]\s*["'][^"']{10,}["']/gi,
-      /password\s*[=:]\s*["'][^"']{5,}["']/gi,
-      /secret\s*[=:]\s*["'][^"']{10,}["']/gi,
-      /token\s*[=:]\s*["'][^"']{20,}["']/gi,
-      /AIza[0-9A-Za-z\\-_]{35}/gi, // Google API keys
-      /sk-[a-zA-Z0-9]{20,50}/gi, // OpenAI keys
-    ];
-
-    const placeholderPatterns = [
-      /YOUR_[A-Z_]+/gi,
-      /PLACEHOLDER_[A-Z_]+/gi,
-      /your-[a-z-]+/gi,
-      /<.*>/gi, // <YOUR_API_KEY>
-      /example[_-]?[a-z]*/gi,
-    ];
-
-    for (const pattern of secretPatterns) {
-      const matches = content.match(pattern);
-      if (matches && !this.isPlaceholder(matches, placeholderPatterns)) {
-        violations.push(
-          `Potential secret found in ${envFile}: ${matches[0].substring(0, SECRET_QUOTE_LENGTH)}...`
-        );
-        suggestions.push(
-          ...SecretManagementAnalyzer.getSecretManagementRecommendations()
-        );
-        suggestions.push(
-          `Move secrets from ${envFile} to environment variables`
-        );
-      }
+    const matches = secretMatches(content, SECRET_PATTERNS, PLACEHOLDERS);
+    for (const match of matches) {
+      violations.push(
+        `Potential secret found in ${describeSecretMatch(envFile, match)}`
+      );
     }
-  }
-
-  private static isPlaceholder(
-    matches: string[],
-    placeholderPatterns: RegExp[]
-  ): boolean {
-    return matches.some(match =>
-      PatternMatchingUtils.hasAnyRegexPattern(match, placeholderPatterns)
-    );
+    // The advice once per kind of pattern found in the file, as before.
+    for (const _kind of new Set(matches.map(match => match.kind))) {
+      suggestions.push(
+        ...SecretManagementAnalyzer.getSecretManagementRecommendations()
+      );
+      suggestions.push(`Move secrets from ${envFile} to environment variables`);
+    }
   }
 }

@@ -101,6 +101,30 @@ describe('AsyncTestAnalyzerValidationPatterns.detectAsyncIssues', () => {
       AsyncTestAnalyzerValidationPatterns.detectAsyncIssues('const a = 1;')
     ).toEqual([]);
   });
+
+  it('does not take a watchdog timer the file clears for a wait', () => {
+    expect(
+      AsyncTestAnalyzerValidationPatterns.detectAsyncIssues(
+        'const guard = setTimeout(() => child.kill(), 5000);\nchild.on("exit", () => clearTimeout(guard));'
+      )
+    ).toEqual([]);
+  });
+
+  it('reads the delay of a timer call the file cuts off', () => {
+    expect(
+      AsyncTestAnalyzerValidationPatterns.detectAsyncIssues(
+        'setTimeout(next, 250'
+      )
+    ).toEqual([MESSAGES.SETTIMEOUT_WITHOUT_FAKE_TIMERS]);
+  });
+
+  it('takes a timer with an empty delay argument for a yield', () => {
+    expect(
+      AsyncTestAnalyzerValidationPatterns.detectAsyncIssues(
+        'setTimeout(resolve, );'
+      )
+    ).toEqual([]);
+  });
 });
 
 describe('AsyncTestAnalyzer guidance', () => {

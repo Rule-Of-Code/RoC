@@ -221,7 +221,7 @@ export class GenericAngularLaw extends AngularLawBase {
         return /@(Component|Injectable|Directive|Pipe|NgModule)\s*\(/.test(
           FileUtils.readFile(file)
         );
-      } catch (_error) {
+      } catch {
         return false;
       }
     });

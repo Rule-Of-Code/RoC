@@ -123,7 +123,7 @@ export class CodeComplexityControlLaw extends CodeQualityLawBase {
       return complexityTools.some(tool => devDependencies[tool])
         ? []
         : ['Consider adding complexity analysis tools (plato, madge, jscpd)'];
-    } catch (_error) {
+    } catch {
       // Continue if dependencies can't be read
       return [];
     }
@@ -167,7 +167,7 @@ export class CodeComplexityControlLaw extends CodeQualityLawBase {
         if (found.some(v => v.startsWith('File too long'))) complexFilesFound++;
         violations.push(...found);
         details.push(...this.fileDetails(where, complexity, limits, found));
-      } catch (_error) {
+      } catch {
         // Continue if file can't be read
       }
     }
@@ -242,7 +242,7 @@ export class CodeComplexityControlLaw extends CodeQualityLawBase {
           `Large number of dependencies detected (${Object.keys(dependencies).length} > ${maxDeps}) - consider dependency consolidation`
         );
       }
-    } catch (_error) {
+    } catch {
       // Continue if dependencies can't be read
     }
 

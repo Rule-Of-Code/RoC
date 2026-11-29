@@ -77,7 +77,7 @@ export class ComponentSelectorPrefixLaw {
             );
           }
         }
-      } catch (error) {
+      } catch {
         // Silently skip files that can't be read
         continue;
       }

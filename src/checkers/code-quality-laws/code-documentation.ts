@@ -54,7 +54,7 @@ export class CodeDocumentationLaw extends CodeQualityLawBase {
         ],
         context
       );
-    } catch (_error) {
+    } catch {
       return this.createResult(
         ['Error analyzing code documentation'],
         'Code Documentation',

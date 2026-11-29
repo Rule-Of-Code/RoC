@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🐛 Fixed — Test Server Loopback Address Match reads a server bind from code, not from a string (#559)
+
+The law read `.listen(4010, '127.0.0.1')` inside a string literal (a test
+that keeps a mock server's source as a fixture) as a server bind. In JS/TS
+files a call form (`.listen(…)`, `host: '127.0.0.1'`, a `(('127.0.0.1', port))`
+tuple) now counts only where the call is code: it is still on its line once
+the TypeScript parser has blanked the string literals. A command-line flag
+(`--host 127.0.0.1`, as in a Playwright `webServer.command` or a
+package.json script) and the localhost URLs are read as before. Without a
+loadable `typescript`, a JS/TS file with a call form is listed as not read
+(its flag binds are still judged). Python files are read as before.
+
 ### 🐛 Fixed — secret findings name the file, line and kind of pattern, not the matched text
 
 Environment Variables Policy (and `NoSecretsInCodeLaw`, exported through

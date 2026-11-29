@@ -40,7 +40,7 @@ export class UnitTestDocumentationAnalyzerService {
             hasTestDocumentation = true;
             break;
           }
-        } catch (_error) {
+        } catch {
           // Skip files that can't be read
         }
       }
@@ -72,7 +72,7 @@ export class UnitTestDocumentationAnalyzerService {
         ) {
           poorlyDocumentedFiles.push(testFile);
         }
-      } catch (_error) {
+      } catch {
         poorlyDocumentedFiles.push(testFile);
       }
     }
@@ -129,7 +129,7 @@ export class UnitTestDocumentationAnalyzerService {
         const relative = PathOperations.getRelative(projectRoot, testFile);
         for (const testCase of poor)
           examples.push(`${relative}: "${testCase}"`);
-      } catch (_error) {
+      } catch {
         unread.push(PathOperations.getRelative(projectRoot, testFile));
       }
     }
@@ -166,7 +166,7 @@ export class UnitTestDocumentationAnalyzerService {
           hasSetupDocumentation = true;
           break;
         }
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }
@@ -216,7 +216,7 @@ export class UnitTestDocumentationAnalyzerService {
         ) {
           filesWithStructureDoc++;
         }
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }

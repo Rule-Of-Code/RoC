@@ -62,7 +62,7 @@ export class AngularDependencyInjectionAnalyzer extends AngularSignalAnalyzerBas
         suggestions,
         this.config || { thresholds: {} }
       );
-    } catch (_error) {
+    } catch {
       // Skip files that can't be read
     }
   }

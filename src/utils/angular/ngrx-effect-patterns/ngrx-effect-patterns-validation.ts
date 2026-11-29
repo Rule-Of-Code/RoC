@@ -75,7 +75,7 @@ export class NgRxEffectPatternsValidation {
       this.validateDispatchFalsePattern(patterns, suggestions);
       this.validateErrorHandling(patterns, fileName, violations);
       this.validateDependencyInjection(patterns, suggestions);
-    } catch (_error) {
+    } catch {
       // Skip files that can't be read
     }
   }

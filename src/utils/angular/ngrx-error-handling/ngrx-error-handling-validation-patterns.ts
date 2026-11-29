@@ -71,7 +71,7 @@ export class NgRxErrorHandlingValidationPatterns {
         suggestions
       );
       this.validateHttpPatterns(patterns, suggestions);
-    } catch (_error) {
+    } catch {
       // Skip files that can't be read
     }
   }

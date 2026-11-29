@@ -55,7 +55,7 @@ export class UnitTestProfessionalComponentTestingAnalyzerService {
             ? (testFiles.length / components.length) * 100
             : 100,
       };
-    } catch (_error) {
+    } catch {
       return {
         totalComponents: 0,
         testFiles: [],
@@ -84,7 +84,7 @@ export class UnitTestProfessionalComponentTestingAnalyzerService {
         ) {
           lowQualityTests.push(testFile);
         }
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
         lowQualityTests.push(testFile);
       }
@@ -143,7 +143,7 @@ export class UnitTestProfessionalComponentTestingAnalyzerService {
         ) {
           hasProperAssertions = true;
         }
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }
@@ -200,7 +200,7 @@ export class UnitTestProfessionalComponentTestingAnalyzerService {
         ) {
           hasServiceMocking = true;
         }
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }
@@ -256,7 +256,7 @@ export class UnitTestProfessionalComponentTestingAnalyzerService {
         ) {
           hasComponentDeclaration = true;
         }
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }
@@ -293,7 +293,7 @@ export class UnitTestProfessionalComponentTestingAnalyzerService {
           ) {
             components.push(filePath);
           }
-        } catch (_error) {
+        } catch {
           // Skip files that can't be analyzed
         }
       }

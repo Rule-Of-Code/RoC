@@ -46,7 +46,7 @@ export class UnitTestPerformanceTestingAnalyzerService extends TestAnalyzerMixin
             hasCriticalFlowTests = true;
             break;
           }
-        } catch (_error) {
+        } catch {
           // Skip files that can't be read
         }
       }
@@ -97,7 +97,7 @@ export class UnitTestPerformanceTestingAnalyzerService extends TestAnalyzerMixin
         configFiles,
         tools,
       };
-    } catch (_error) {
+    } catch {
       return { hasLoadTesting: false, configFiles: [], tools: [] };
     }
   }
@@ -130,7 +130,7 @@ export class UnitTestPerformanceTestingAnalyzerService extends TestAnalyzerMixin
           configFiles.length > 0 || hasInPackageJson || hasDeclaredBudgets,
         configFiles,
       };
-    } catch (_error) {
+    } catch {
       return { hasBundleSizeTesting: false, configFiles: [] };
     }
   }
@@ -154,7 +154,7 @@ export class UnitTestPerformanceTestingAnalyzerService extends TestAnalyzerMixin
         hasWebVitalsTesting: configFiles.length > 0 || hasInPackageJson,
         configFiles,
       };
-    } catch (_error) {
+    } catch {
       return { hasWebVitalsTesting: false, configFiles: [] };
     }
   }
@@ -185,7 +185,7 @@ export class UnitTestPerformanceTestingAnalyzerService extends TestAnalyzerMixin
         configFiles,
         tools,
       };
-    } catch (_error) {
+    } catch {
       return { hasPerformanceMonitoring: false, configFiles: [], tools: [] };
     }
   }
@@ -299,7 +299,7 @@ export class UnitTestPerformanceTestingAnalyzerService extends TestAnalyzerMixin
           ...this.rootConfigFiles(projectRoot),
         ];
       }
-    } catch (_error) {
+    } catch {
       // Return empty list on error
     }
 
@@ -348,7 +348,7 @@ export class UnitTestPerformanceTestingAnalyzerService extends TestAnalyzerMixin
           encoding: 'utf8',
         });
         return checker(content);
-      } catch (_error) {
+      } catch {
         return false;
       }
     }

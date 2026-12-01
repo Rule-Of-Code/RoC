@@ -10,28 +10,21 @@ import { PathOperations } from '../../utils/path-operations';
 import { SecretManagementAnalyzer } from '../../utils/security/secret-management';
 import {
   describeSecretMatch,
+  SECRET_PATTERNS,
   secretMatches,
-  type SecretPattern,
 } from '../../utils/security/secret-matches';
 import { SecurityLawBase } from './security-law-base';
 
-const SECRET_PATTERNS: readonly SecretPattern[] = [
-  {
-    kind: 'api key assignment',
-    pattern: /api[_-]?key\s*[=:]\s*["'][^"']{10,}["']/gi,
-  },
-  {
-    kind: 'password assignment',
-    pattern: /password\s*[=:]\s*["'][^"']{5,}["']/gi,
-  },
-  {
-    kind: 'secret assignment',
-    pattern: /secret\s*[=:]\s*["'][^"']{10,}["']/gi,
-  },
-  { kind: 'token assignment', pattern: /token\s*[=:]\s*["'][^"']{20,}["']/gi },
-  { kind: 'Google API key', pattern: /AIza[0-9A-Za-z\\-_]{35}/gi },
-  { kind: 'OpenAI key', pattern: /sk-[a-zA-Z0-9]{20,50}/gi },
-];
+/** The kinds this law reads, from the shared table, in its order. */
+const ENV_KINDS = new Set([
+  'api key assignment',
+  'password assignment',
+  'secret assignment',
+  'token assignment',
+  'Google API key',
+  'OpenAI key',
+]);
+const ENV_PATTERNS = SECRET_PATTERNS.filter(({ kind }) => ENV_KINDS.has(kind));
 
 /** A match these patterns find in is a placeholder, not a secret. */
 const PLACEHOLDERS: readonly RegExp[] = [
@@ -114,7 +107,7 @@ export class EnvironmentVariablesLaw {
     violations: string[],
     suggestions: string[]
   ): void {
-    const matches = secretMatches(content, SECRET_PATTERNS, PLACEHOLDERS);
+    const matches = secretMatches(content, ENV_PATTERNS, PLACEHOLDERS);
     for (const match of matches) {
       violations.push(
         `Potential secret found in ${describeSecretMatch(envFile, match)}`

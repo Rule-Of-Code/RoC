@@ -9,6 +9,7 @@ import { PathOperations } from '../../path-operations';
 import { loadTypeScript, parserUnavailable } from '../../react/tsx-source';
 import { scanAndAnalyzeFiles } from '../file-scanning-helper';
 import { SecretManagementAnalyzer } from '../secret-management';
+import { redactSecrets } from '../secret-matches';
 import { parseInput } from '../../vue/vue-sfc';
 import * as Config from './environment-variables-usage-configuration';
 import { findEnvReads } from './environment-variables-usage-reads';
@@ -206,7 +207,7 @@ function checkHardcodedUrls(
     result.violations.push(
       Config.formatMessage(Config.VALIDATION_MESSAGES.hardcodedUrl, {
         filePath,
-        url,
+        url: redactSecrets(url),
       })
     );
     result.suggestions.push(Config.VALIDATION_MESSAGES.hardcodedUrlSuggestion);

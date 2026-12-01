@@ -21,6 +21,23 @@ package.json script) and the localhost URLs are read as before. Without a
 loadable `typescript`, a JS/TS file with a call form is listed as not read
 (its flag binds are still judged). Python files are read as before.
 
+### 🐛 Fixed — quoted expressions and URLs replace secret-shaped parts with `<redacted>`
+
+Laws that quote an expression or a URL in a finding keep the quote and
+replace only the parts shaped like a secret with `<redacted>`: the userinfo
+of a URL (`https://<redacted>@host/…`), the value of a query parameter whose
+name ends in key, token, secret, password, signature, sig or auth
+(`?api_key=<redacted>`), and a match of the secret patterns (the name, the
+quotes and the word "Bearer" are kept). A quote without such a part is
+unchanged, byte for byte. This applies to the expression quote shared by
+Capacitor Plugin Stub Has Contract Test, Next Open Redirect Guarded, React
+Dangerous HTML Guarded, React Href Scheme Guarded and Startup Request
+Fan-Out, to Proxy Target Keeps Origin Host
+(TypeScript and Python), and to the hardcoded-URL finding of Environment
+Security Enforcement and Environment Parity Standards. Environment Variables
+Policy and `NoSecretsInCodeLaw` now read one shared pattern table; the
+patterns are unchanged.
+
 ### 🐛 Fixed — secret findings name the file, line and kind of pattern, not the matched text
 
 Environment Variables Policy (and `NoSecretsInCodeLaw`, exported through

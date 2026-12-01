@@ -42,7 +42,13 @@ export function isVueWorkspace(projectRoot: string): boolean {
   );
 }
 
+/**
+ * The scan of a Vue workspace for dynamic `import()` calls: the lazy-loaded
+ * code that Bundle Optimization Strategy, Bundle Size Optimization and Core
+ * Web Vitals read on a Vue app, as the React path's scan does on a React one.
+ */
 export class VueDynamicImports {
+  /** The workspace's `import()` calls, or `applies: false` when it is not a Vue workspace. */
   static scan(context: LawCheckContext): VueDynamicImportEvidence {
     if (!isVueWorkspace(context.projectRoot)) {
       return { applies: false, dynamicImports: [], unread: [] };

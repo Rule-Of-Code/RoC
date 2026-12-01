@@ -35,6 +35,7 @@ import {
 } from '../../utils/react/next-module-graph';
 import { NextThresholds } from '../../utils/react/next-thresholds';
 import { ReactProject } from '../../utils/react/react-project';
+import { placeOf } from '../../utils/violation-details';
 import { LawBase } from '../law-base';
 import { listed, readProject } from './next-server-support';
 
@@ -62,15 +63,6 @@ const SOURCE_KEY = 'thresholds.next.publicEnvBuildSource';
 interface BuildSite {
   where: string;
   declared: Set<string>;
-}
-
-/** `file:line` (or a bare file) as a detail's place. */
-function placeOf(where: string | undefined): { file?: string; line?: number } {
-  if (!where) return {};
-  const match = /^(.*):(\d+)$/.exec(where);
-  return match?.[1] && match[2]
-    ? { file: match[1], line: Number(match[2]) }
-    : { file: where };
 }
 
 export class NextPublicEnvIsBuildTimeLaw extends LawBase {

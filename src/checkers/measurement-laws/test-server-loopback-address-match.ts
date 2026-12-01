@@ -16,6 +16,14 @@
  * loopback literal, and for client URLs that name `localhost` on the same
  * port. Each finding names the server's bind and every client that calls it.
  * A file that also binds `::` or `::1` is taken to listen on both families.
+ *
+ * In a JS/TS file a call form (`.listen(…, '127.0.0.1')`, `host: '127.0.0.1'`,
+ * a `(('127.0.0.1', port))` tuple) is a bind only where the call is code: it
+ * is still on its line once the TypeScript parser has blanked the string
+ * literals. A test that keeps a server's source as a fixture string does not
+ * bind anything. A command-line flag lives in a string by nature and is read
+ * wherever it is. Without a loadable `typescript`, such a file is listed as
+ * not read (#427).
  */
 
 import type {
@@ -23,9 +31,24 @@ import type {
   LawResult,
   ViolationDetail,
 } from '../../types/law.types';
+import { CodeText } from '../../utils/code-text';
+import {
+  loadTypeScript,
+  parserUnavailable,
+} from '../../utils/react/tsx-source';
 import { withViolationDetails } from '../../utils/violation-details';
 import { LawBase } from '../law-base';
 import { readProjectFiles, type TextFile } from './project-text-files';
+
+/** The files whose call forms are read from code, through the TypeScript parser. */
+const JS_TS = /\.(?:[cm]?js|[cm]?ts)$/i;
+/** A call form, as it reads on a line whose string literals are blanked: the call is still there. */
+const CALL_IN_CODE = {
+  listen: /\.listen\(/,
+  tuple: /\(\s*\(\s*""/,
+  prop: /\bhost(?:name)?\s*[=:]\s*""|""\s*:\s*""/,
+} as const;
+type CallForm = keyof typeof CALL_IN_CODE;
 
 const CANDIDATES = [
   '**/*.{py,js,mjs,cjs,ts,mts,cts,sh,bash,yml,yaml,toml,json,cfg,ini,conf}',
@@ -73,6 +96,8 @@ interface Bind {
   rel: string;
   line: number;
   port: string | null;
+  /** The call form the bind was read from; null for a command-line flag. */
+  form: CallForm | null;
 }
 interface Client {
   rel: string;
@@ -93,7 +118,10 @@ export class TestServerLoopbackAddressMatchLaw extends LawBase {
     const files = readProjectFiles(context.projectRoot, CANDIDATES).filter(
       file => this.isTestLike(file.rel)
     );
-    const binds = files.flatMap(file => this.binds(file));
+    const unread: string[] = [];
+    const binds = files.flatMap(file =>
+      this.codeBinds(file, context.projectRoot, unread)
+    );
     const clients = files.flatMap(file => this.clients(file));
     // Every client behind a bind's finding, at its line (#43).
     const details: ViolationDetail[] = [];
@@ -123,6 +151,8 @@ export class TestServerLoopbackAddressMatchLaw extends LawBase {
       context
     );
     withViolationDetails(result, details);
+    // Files whose server binds could not be read: notes, not findings (#453).
+    if (unread.length > 0) result.notRead = unread;
     return result.passed
       ? { ...result, message: this.passMessage(files.length, binds.length) }
       : result;
@@ -167,8 +197,46 @@ export class TestServerLoopbackAddressMatchLaw extends LawBase {
       const port = this.bindPort(text, all, number - 1, file.content);
       return port === undefined || port === EPHEMERAL
         ? []
-        : [{ rel: file.rel, line: number, port }];
+        : [{ rel: file.rel, line: number, port, form: this.callForm(text) }];
     });
+  }
+
+  /** The form a bind on this line was read from, in bindPort's order: null for a flag. */
+  private static callForm(text: string): CallForm | null {
+    if (FLAG_BIND.test(text)) return null;
+    if (LISTEN_BIND.test(text)) return 'listen';
+    if (TUPLE_BIND.test(text) && SERVER_WORD.test(text)) return 'tuple';
+    return 'prop';
+  }
+
+  /**
+   * The binds of a file, with a JS/TS call form kept only where the call is
+   * code. A file that needs the parser and cannot have it is listed in
+   * `unread`, and keeps only its flag binds.
+   */
+  private static codeBinds(
+    file: TextFile,
+    projectRoot: string,
+    unread: string[]
+  ): Bind[] {
+    const found = this.binds(file);
+    if (!JS_TS.test(file.rel) || found.every(bind => bind.form === null)) {
+      return found;
+    }
+    if (!loadTypeScript(projectRoot)) {
+      unread.push(
+        `${file.rel}: ${parserUnavailable(projectRoot, 'its server binds')}`
+      );
+      return found.filter(bind => bind.form === null);
+    }
+    const code = CodeText.codeOnly(file.content, file.rel, projectRoot).split(
+      /\r?\n/
+    );
+    return found.filter(
+      bind =>
+        bind.form === null ||
+        CALL_IN_CODE[bind.form].test(code[bind.line - 1] ?? '')
+    );
   }
 
   /** The port a line binds 127.0.0.1 on: a string, null when it is not a literal, undefined when the line binds nothing. */

@@ -264,7 +264,7 @@ export class MdFooterTemplateLaw {
         ) {
           compliantFiles++;
         }
-      } catch (_error) {
+      } catch {
         missingFooters.push(PathOperations.getRelative(projectRoot, file));
       }
     }

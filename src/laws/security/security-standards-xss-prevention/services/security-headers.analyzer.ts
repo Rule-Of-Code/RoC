@@ -73,7 +73,7 @@ export class SecurityHeadersAnalyzer {
         if (content.includes('headers') || content.includes('helmet')) {
           return true;
         }
-      } catch (_error) {
+      } catch {
         // Continue checking other files
       }
     }
@@ -118,7 +118,7 @@ export class SecurityHeadersAnalyzer {
           return true;
         }
       }
-    } catch (_error) {
+    } catch {
       // Continue with other files
     }
 

@@ -64,7 +64,7 @@ export class UnitTestCoverageFileDiscoveryService {
           files.push(filePath);
         }
       }
-    } catch (_error) {
+    } catch {
       // Skip directories that can't be read
     }
   }

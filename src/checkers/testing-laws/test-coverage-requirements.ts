@@ -258,7 +258,7 @@ export class TestCoverageRequirementsLaw extends TestingLawBase {
           ) {
             hasCoverageConfig = true;
           }
-        } catch (_error) {
+        } catch {
           continue;
         }
       }
@@ -306,7 +306,7 @@ export class TestCoverageRequirementsLaw extends TestingLawBase {
         ) {
           noAssertions++;
         }
-      } catch (_error) {
+      } catch {
         continue;
       }
     }

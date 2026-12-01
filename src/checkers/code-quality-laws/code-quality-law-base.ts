@@ -365,7 +365,7 @@ export abstract class CodeQualityLawBase {
       };
 
       return requiredTools.filter(tool => !allDeps[tool]);
-    } catch (_error) {
+    } catch {
       return requiredTools; // Assume all missing if error reading
     }
   }

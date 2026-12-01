@@ -21,7 +21,7 @@ export class PackageJsonOperations {
       if (FileUtils.exists(packagePath)) {
         return FileSystemOperations.readJsonFile<PackageJson>(packagePath);
       }
-    } catch (_error) {
+    } catch {
       // Silent fail - package.json doesn't exist or is invalid
     }
     return null;
@@ -42,7 +42,7 @@ export class PackageJsonOperations {
         if (FileUtils.exists(fallbackPath)) {
           result = FileSystemOperations.readJsonFile<PackageJson>(fallbackPath);
         }
-      } catch (_error) {
+      } catch {
         // Silent fail
       }
     }

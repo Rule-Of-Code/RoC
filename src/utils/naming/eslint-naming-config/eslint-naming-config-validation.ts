@@ -47,7 +47,7 @@ export class ESLintNamingConfigValidation {
         violations,
         suggestions
       );
-    } catch (_error) {
+    } catch {
       const messages = ESLintNamingConfigConfiguration.getViolationMessages({});
       const suggestionMessages =
         ESLintNamingConfigConfiguration.getSuggestionMessages({});
@@ -142,7 +142,7 @@ export class ESLintNamingConfigValidation {
           },
         };
       }
-    } catch (_error) {
+    } catch {
       // Continue to next config file
     }
 

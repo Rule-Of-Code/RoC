@@ -118,7 +118,7 @@ export class BranchProtectionStandardsLaw {
             'Consider using commitizen or commitlint for consistent commit messages'
           );
         }
-      } catch (_error) {
+      } catch {
         // Continue if package.json can't be parsed
       }
     }

@@ -61,7 +61,7 @@ export class PackageJsonUtilities {
         packageJsonPath,
         {}
       );
-    } catch (_error) {
+    } catch {
       return null;
     }
   }
@@ -149,7 +149,7 @@ export class PackageJsonUtilities {
           }
         }
       }
-    } catch (_error) {
+    } catch {
       result.violations.push('Invalid package.json format');
     }
 
@@ -176,7 +176,7 @@ export class PackageJsonUtilities {
 
     try {
       return checker(packageJson, projectRoot);
-    } catch (_error) {
+    } catch {
       return this.errorReadingPackage();
     }
   }

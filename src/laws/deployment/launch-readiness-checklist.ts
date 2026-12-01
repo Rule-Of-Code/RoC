@@ -128,7 +128,7 @@ export class LaunchReadinessChecklistLaw {
           // The file that matched, not the same name at the root (#635).
           const content = FileUtils.readFile(match.file, { encoding: 'utf8' });
           checklistQuality = this.assessChecklistQuality(content);
-        } catch (_error) {
+        } catch {
           checklistQuality = 'basic';
         }
         break;
@@ -179,7 +179,7 @@ export class LaunchReadinessChecklistLaw {
           ) {
             hasTestingCompleteness = true;
           }
-        } catch (_error) {
+        } catch {
           // Skip if can't read package.json
         }
       }

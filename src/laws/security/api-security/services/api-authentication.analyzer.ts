@@ -93,7 +93,7 @@ export class APIAuthenticationAnalyzer {
       let content: string;
       try {
         content = FileUtils.readFile(file, { encoding: 'utf8' });
-      } catch (_error) {
+      } catch {
         continue;
       }
       const script = scriptText(file, content);
@@ -171,7 +171,7 @@ export class APIAuthenticationAnalyzer {
       if (!content.includes('auth')) {
         violations.push('Firebase Auth not configured in firebase.json');
       }
-    } catch (_error) {
+    } catch {
       // Continue
     }
   }

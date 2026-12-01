@@ -177,7 +177,7 @@ export class DeadCodeEliminationLaw extends CodeQualityLawBase {
             `Dead code in ${relativePath}: ${deadCodeIssues.join(', ')}`
           );
         }
-      } catch (_error) {
+      } catch {
         // Continue if file can't be read
       }
     }

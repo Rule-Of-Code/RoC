@@ -226,7 +226,7 @@ export async function checkRouteFilesForHealthEndpoints(
         if (hasHealthEndpointConfiguration(content)) {
           return { found: true };
         }
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }

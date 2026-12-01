@@ -99,7 +99,7 @@ export class CachingStrategyAnalyzer {
           if (CachingStrategyConstants.hasServiceWorkerConfig(content)) {
             return true;
           }
-        } catch (_error) {
+        } catch {
           // Continue
         }
       }

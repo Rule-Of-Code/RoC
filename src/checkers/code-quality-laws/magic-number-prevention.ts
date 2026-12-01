@@ -137,7 +137,7 @@ export class MagicNumberPreventionLaw extends CodeQualityLawBase {
             }))
           );
         }
-      } catch (_error) {
+      } catch {
         // Continue if file can't be read
       }
     }

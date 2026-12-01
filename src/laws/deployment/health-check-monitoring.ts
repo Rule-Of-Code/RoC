@@ -149,7 +149,7 @@ export class HealthCheckMonitoringLaw {
         try {
           const content = FileUtils.readFile(filePath, { encoding: 'utf8' });
           endpointQuality = assessHealthEndpointQuality(content);
-        } catch (_error) {
+        } catch {
           endpointQuality = 'basic';
         }
         break;
@@ -295,7 +295,7 @@ export class HealthCheckMonitoringLaw {
             hasKubernetesProbes = true;
             break;
           }
-        } catch (_error) {
+        } catch {
           // Skip files that can't be read
         }
       }
@@ -359,7 +359,7 @@ export class HealthCheckMonitoringLaw {
           if (hasMonitoringIntegration(content)) {
             return true;
           }
-        } catch (_error) {
+        } catch {
           // Skip files that can't be read
         }
       }

@@ -131,7 +131,7 @@ export class ProjectStructureStandardsLaw {
           }
         }
       }
-    } catch (_error) {
+    } catch {
       violations.push('Invalid package.json format');
       suggestions.push('Fix package.json JSON syntax errors');
     }

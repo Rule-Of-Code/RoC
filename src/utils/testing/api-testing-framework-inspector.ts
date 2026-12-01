@@ -76,7 +76,7 @@ export class APITestingFrameworkInspector extends FileScannerBase {
       if (allDependencies['fastify']) {
         frameworks.push('Fastify (potential API framework)');
       }
-    } catch (_error) {
+    } catch {
       // Ignore dependency detection errors
     }
   }

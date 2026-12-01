@@ -273,7 +273,7 @@ export class InternationalizationCompliancePolicyLaw {
       if (this.hasLocalizePackage(projectRoot)) {
         return { hasI18nConfig: true, configQuality: 'localize' };
       }
-    } catch (_error) {
+    } catch {
       // Skip if can't read package.json
     }
     return { hasI18nConfig: false, configQuality: 'none' };
@@ -295,7 +295,7 @@ export class InternationalizationCompliancePolicyLaw {
         FileUtils.readFile(angularJsonPath, { encoding: 'utf8' })
       );
       return this.hasAngularI18nConfig(angularJson);
-    } catch (_error) {
+    } catch {
       return false; // Skip if can't read angular.json
     }
   }
@@ -362,7 +362,7 @@ export class InternationalizationCompliancePolicyLaw {
           ) {
             return true;
           }
-        } catch (_error) {
+        } catch {
           // Skip directories that can't be read
         }
       }
@@ -504,7 +504,7 @@ export class InternationalizationCompliancePolicyLaw {
             hasLocaleConfig = true;
             break;
           }
-        } catch (_error) {
+        } catch {
           // Skip files that can't be read
         }
       }
@@ -587,11 +587,11 @@ export class InternationalizationCompliancePolicyLaw {
           if (this.hasHardcodedTextInTemplate(content)) {
             return filePath;
           }
-        } catch (_error) {
+        } catch {
           // Skip files that can't be read
         }
       }
-    } catch (_error) {
+    } catch {
       // Skip directories that can't be read
     }
 
@@ -615,11 +615,11 @@ export class InternationalizationCompliancePolicyLaw {
           if (this.hasI18nDirectivesInTemplate(content)) {
             return true;
           }
-        } catch (_error) {
+        } catch {
           // Skip files that can't be read
         }
       }
-    } catch (_error) {
+    } catch {
       // Skip directories that can't be read
     }
 

@@ -74,7 +74,7 @@ function checkSecurityWorkflows(
       suggestions.push('Include npm audit in CI/CD pipeline');
       return -5;
     }
-  } catch (_error) {
+  } catch {
     // Skip if can't read workflows directory
   }
   return 0;
@@ -100,7 +100,7 @@ function isSecurityWorkflow(workflowPath: string): boolean {
         workflowContent.includes('security') ||
         workflowContent.includes('snyk')
       );
-    } catch (_error) {
+    } catch {
       // Skip unreadable workflow files
     }
   }

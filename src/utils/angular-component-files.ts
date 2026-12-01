@@ -62,7 +62,7 @@ export class AngularComponentFiles {
     }
     try {
       return COMPONENT_DECORATOR.test(FileUtils.readFile(file));
-    } catch (_error) {
+    } catch {
       return false;
     }
   }
@@ -87,7 +87,7 @@ export class AngularComponentFiles {
     let content: string;
     try {
       content = FileUtils.readFile(file);
-    } catch (_error) {
+    } catch {
       return false;
     }
     return kinds.some(kind => ANGULAR_KINDS[kind].decorator.test(content));

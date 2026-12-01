@@ -190,7 +190,7 @@ export class StrategicDocumentUpdatesLaw {
 
         const content = FileUtils.readFile(readmePath, { encoding: 'utf8' });
         quality = assessReadmeQuality(content);
-      } catch (_error) {
+      } catch {
         quality = 'basic';
       }
     }
@@ -228,7 +228,7 @@ export class StrategicDocumentUpdatesLaw {
 
           const content = FileUtils.readFile(fullPath, { encoding: 'utf8' });
           quality = assessProjectStatusQuality(content);
-        } catch (_error) {
+        } catch {
           quality = 'basic';
         }
         break;
@@ -268,7 +268,7 @@ export class StrategicDocumentUpdatesLaw {
 
           const content = FileUtils.readFile(fullPath, { encoding: 'utf8' });
           quality = assessChangelogQuality(content);
-        } catch (_error) {
+        } catch {
           quality = 'basic';
         }
         break;
@@ -331,7 +331,7 @@ export class StrategicDocumentUpdatesLaw {
         try {
           const content = FileUtils.readFile(filePath, { encoding: 'utf8' });
           extractVersionFromSource(content, source, versions);
-        } catch (_error) {
+        } catch {
           // Skip files that can't be read or parsed
         }
       }

@@ -24,11 +24,9 @@ export class ProjectLicenseAnalyzerValidation extends LicensingValidationBase {
     const scoringConfig = ProjectLicenseAnalyzerConfiguration.getScoringConfig(
       {}
     );
-    const {
-      violations,
-      suggestions,
-      score: _initialScore,
-    } = this.initializeValidation(scoringConfig.baseScore);
+    const { violations, suggestions } = this.initializeValidation(
+      scoringConfig.baseScore
+    );
     const messages = ProjectLicenseAnalyzerConfiguration.getViolationMessages(
       {}
     );
@@ -231,7 +229,7 @@ export class ProjectLicenseAnalyzerValidation extends LicensingValidationBase {
         determinable: false,
         fileLicense: 'Cannot determine from content',
       };
-    } catch (_error) {
+    } catch {
       return {
         consistent: false,
         determinable: false,

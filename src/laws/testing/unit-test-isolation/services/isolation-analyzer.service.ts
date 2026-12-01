@@ -33,7 +33,7 @@ export class UnitTestIsolationAnalyzerService {
         read++;
         if (predicate(content))
           files.push(PathOperations.getRelative(projectRoot, testFile));
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }
@@ -129,7 +129,7 @@ export class UnitTestIsolationAnalyzerService {
             `${PathOperations.getRelative(projectRoot, testFile)} (${used.join(', ')})`
           );
         }
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }
@@ -174,7 +174,7 @@ export class UnitTestIsolationAnalyzerService {
           usesIsolationPatterns = true;
           break;
         }
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }

@@ -36,7 +36,7 @@ export class UnitTestAPITestingAnalyzerService extends TestAnalyzerMixin {
         testFiles,
         testCount: testFiles.length,
       };
-    } catch (_error) {
+    } catch {
       return { testFiles: [], testCount: 0 };
     }
   }
@@ -64,7 +64,7 @@ export class UnitTestAPITestingAnalyzerService extends TestAnalyzerMixin {
         hasFramework: frameworks.length > 0,
         frameworks,
       };
-    } catch (_error) {
+    } catch {
       return { hasFramework: false, frameworks: [] };
     }
   }
@@ -84,7 +84,7 @@ export class UnitTestAPITestingAnalyzerService extends TestAnalyzerMixin {
         const methods =
           UnitTestAPITestingConstants.getHTTPMethodsCovered(content);
         methods.forEach(method => coveredMethods.add(method));
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }
@@ -135,7 +135,7 @@ export class UnitTestAPITestingAnalyzerService extends TestAnalyzerMixin {
         if (UnitTestAPITestingConstants.hasErrorHandling(content)) {
           errorTestTypes.push('error handling');
         }
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }
@@ -161,7 +161,7 @@ export class UnitTestAPITestingAnalyzerService extends TestAnalyzerMixin {
         hasMocking: mockingTools.length > 0,
         mockingTools,
       };
-    } catch (_error) {
+    } catch {
       return { hasMocking: false, mockingTools: [] };
     }
   }
@@ -210,7 +210,7 @@ export class UnitTestAPITestingAnalyzerService extends TestAnalyzerMixin {
         ) {
           validationTypes.push('status codes');
         }
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }
@@ -251,7 +251,7 @@ export class UnitTestAPITestingAnalyzerService extends TestAnalyzerMixin {
         if (UnitTestAPITestingConstants.AUTH_PATTERNS.API_KEY.test(content)) {
           authPatterns.push('API keys');
         }
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }

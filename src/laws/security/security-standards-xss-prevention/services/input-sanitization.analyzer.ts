@@ -45,7 +45,7 @@ export class InputSanitizationAnalyzer {
             `Potential unsanitized user input handling in ${relativePath}`
           );
         }
-      } catch (_error) {
+      } catch {
         // Continue with other files
       }
     }

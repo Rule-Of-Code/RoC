@@ -43,7 +43,7 @@ export function findDirectoriesRecursively(
         directories.push(...subdirectories);
       }
     }
-  } catch (_error) {
+  } catch {
     // Silently handle errors for inaccessible directories
   }
 

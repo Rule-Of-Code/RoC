@@ -34,14 +34,14 @@ export class SecurityTestFileDiscoveryService {
           try {
             const files = this.findSecurityTestFiles(searchDir, config);
             testFiles.push(...files);
-          } catch (error) {
+          } catch {
             // Skip directories that can't be read
           }
         }
       }
 
       return { hasTests: testFiles.length > 0, testFiles };
-    } catch (error) {
+    } catch {
       return { hasTests: false, testFiles: [] };
     }
   }

@@ -41,7 +41,7 @@ export class LoadTestingChecker extends FileScannerBase {
           loadTestingTools.push(dep);
         }
       }
-    } catch (_error) {
+    } catch {
       // Ignore dependency detection errors
     }
 

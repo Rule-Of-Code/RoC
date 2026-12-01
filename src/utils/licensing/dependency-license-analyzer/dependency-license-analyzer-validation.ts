@@ -217,7 +217,7 @@ export class DependencyLicenseAnalyzerValidation extends LicensingValidationBase
         }
       );
       return { success: true, license, packageJson: depPackageJson };
-    } catch (_error) {
+    } catch {
       return { success: false, license: null, packageJson: null };
     }
   }

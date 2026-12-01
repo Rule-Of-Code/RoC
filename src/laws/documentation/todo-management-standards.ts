@@ -254,7 +254,7 @@ export class TodoManagementStandardsLaw {
           this.extractTODOsFromFile(filePath, todos);
         }
       }
-    } catch (_error) {
+    } catch {
       // Skip directories that can't be read
     }
   }
@@ -340,7 +340,7 @@ export class TodoManagementStandardsLaw {
           });
         }
       }
-    } catch (_error) {
+    } catch {
       // Skip files that can't be read
     }
   }

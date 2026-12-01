@@ -178,7 +178,7 @@ export class UnitTestQualityLaw extends TestingLawBase {
           asyncAnalysis,
           coverageAnalysis
         );
-      } catch (_error) {
+      } catch {
         // The path, not the basename: two `index.spec.ts` are two files.
         violations.push(
           `Could not read test file ${shown}, so nothing in it was judged`

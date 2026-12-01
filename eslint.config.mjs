@@ -60,6 +60,21 @@ export default [
         },
         { selector: 'import', format: null },
       ],
+      // Dead code: a binding nothing reads, and a statement nothing reaches.
+      // A parameter a signature needs but the body does not read is named
+      // with a leading `_`; an unused caught error is left out (`catch {`).
+      // Any other unused `_name` is dead code like any other.
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          argsIgnorePattern: '^_',
+          caughtErrors: 'all',
+          ignoreRestSiblings: true,
+          destructuredArrayIgnorePattern: '^_',
+        },
+      ],
+      'no-unreachable': 'error',
+      'no-unreachable-loop': 'error',
       // SonarJS rules for code quality
       'sonarjs/cognitive-complexity': ['error', 15],
       'sonarjs/no-duplicate-string': ['error', { threshold: 3 }],

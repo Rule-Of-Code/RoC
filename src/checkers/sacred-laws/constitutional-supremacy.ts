@@ -141,7 +141,7 @@ export class ConstitutionalSupremacyLaw {
             'Install RuleOfCode (the ruleofcode package) for constitutional enforcement'
           );
         }
-      } catch (_error) {
+      } catch {
         // Continue if package.json can't be parsed
       }
     }

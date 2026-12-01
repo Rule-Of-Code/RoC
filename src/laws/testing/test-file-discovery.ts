@@ -115,7 +115,7 @@ export class TestFileDiscovery {
           testFiles.push(file);
         }
       }
-    } catch (error) {
+    } catch {
       // Skip directories that can't be read
     }
   }

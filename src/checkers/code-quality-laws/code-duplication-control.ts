@@ -150,7 +150,7 @@ export class CodeDuplicationControlLaw extends CodeQualityLawBase {
           occurrences.push({ file: where, start: body.start, end: body.end });
           groups.set(body.key, occurrences);
         }
-      } catch (_error) {
+      } catch {
         // Continue if file can't be read
       }
     }

@@ -51,7 +51,7 @@ export class BundleOptimizationAnalyzer {
         if (BundleOptimizationConstants.hasAngularOptimization(content)) {
           return true;
         }
-      } catch (_error) {
+      } catch {
         // Continue
       }
     }
@@ -68,7 +68,7 @@ export class BundleOptimizationAnalyzer {
         if (BundleOptimizationConstants.hasAngularOptimization(content)) {
           return true;
         }
-      } catch (_error) {
+      } catch {
         // Continue
       }
     }

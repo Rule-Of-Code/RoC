@@ -176,7 +176,7 @@ export class NgRxFeatureStoreConfiguration {
       );
 
       return hasStateDir || hasNgRxFiles;
-    } catch (_error) {
+    } catch {
       return false;
     }
   }

@@ -26,7 +26,7 @@ export class SecurityHeadersAnalyzer {
             violations.push(`Missing security header: ${header} in nginx.conf`);
           }
         }
-      } catch (_error) {
+      } catch {
         // Continue
       }
     }
@@ -50,7 +50,7 @@ export class SecurityHeadersAnalyzer {
         if (SecurityHeadersConstants.hasSecurityHeaderPattern(content)) {
           hasSecurityHeaders = true;
         }
-      } catch (_error) {
+      } catch {
         // Continue
       }
     }

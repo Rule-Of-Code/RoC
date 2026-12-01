@@ -121,7 +121,7 @@ export class BundleSizeValidationPatterns {
           }
         }
       }
-    } catch (_error) {
+    } catch {
       // Ignore directory read errors
     }
   }
@@ -171,7 +171,7 @@ export class BundleSizeValidationPatterns {
           metrics.push(metric);
         }
       }
-    } catch (_error) {
+    } catch {
       // Ignore file read errors
     }
   }

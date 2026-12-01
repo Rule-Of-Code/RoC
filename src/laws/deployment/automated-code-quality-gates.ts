@@ -354,7 +354,7 @@ export class AutomatedCodeQualityGatesLaw {
       try {
         const content = FileUtils.readFile(tsConfigPath, { encoding: 'utf8' });
         hasStrictMode = this.hasTypeScriptStrict(content);
-      } catch (_error) {
+      } catch {
         // Skip if can't read tsconfig.json
       }
     }

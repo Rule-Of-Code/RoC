@@ -117,7 +117,7 @@ export class LicenseCompatibilityChecker {
   private static fileExists(filePath: string): boolean {
     try {
       return FileUtils.exists(filePath);
-    } catch (_error) {
+    } catch {
       return false;
     }
   }

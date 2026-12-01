@@ -166,7 +166,7 @@ export class SecurityValidationChecker {
           found.push(filePath);
         }
       }
-    } catch (_error) {
+    } catch {
       // Ignore file system errors
     }
 
@@ -226,7 +226,7 @@ export class SecurityValidationChecker {
           }
         }
       }
-    } catch (_error) {
+    } catch {
       // Ignore JSON parsing errors
     }
 

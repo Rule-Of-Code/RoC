@@ -59,7 +59,7 @@ export class OnPushChangeDetectionLaw {
             filesNeedingOnPush.push(componentFile);
           }
         }
-      } catch (_error) {
+      } catch {
         continue;
       }
     }

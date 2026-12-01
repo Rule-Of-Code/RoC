@@ -25,7 +25,7 @@ export class PerformanceBudgetsAnalyzer {
       ) {
         return violations;
       }
-    } catch (_error) {
+    } catch {
       // Continue
     }
 

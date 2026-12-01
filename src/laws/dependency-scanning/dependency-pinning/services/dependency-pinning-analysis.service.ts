@@ -42,7 +42,7 @@ export class DependencyPinningAnalysisService {
           rangeVersions,
         });
       }
-    } catch (_error) {
+    } catch {
       // Handle parsing errors
     }
 
@@ -78,7 +78,7 @@ export class DependencyPinningAnalysisService {
           unpinnedCritical.push(`${pkg}@${version}`);
         }
       }
-    } catch (_error) {
+    } catch {
       // Handle parsing errors
     }
 

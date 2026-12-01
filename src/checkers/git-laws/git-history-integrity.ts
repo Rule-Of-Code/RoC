@@ -96,7 +96,7 @@ export class GitHistoryIntegrityLaw {
     }
     try {
       return FileUtils.readFile(prePushHookPath).includes('force');
-    } catch (_error) {
+    } catch {
       return false;
     }
   }
@@ -115,7 +115,7 @@ export class GitHistoryIntegrityLaw {
           content.includes('force-push') ||
           content.includes('rewrite history')
         );
-      } catch (_error) {
+      } catch {
         return false;
       }
     });
@@ -187,7 +187,7 @@ export class GitHistoryIntegrityLaw {
             'Configure git rebase policy: git config pull.rebase true'
           );
         }
-      } catch (_error) {
+      } catch {
         // Continue if git config can't be read
       }
     }

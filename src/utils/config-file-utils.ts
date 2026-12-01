@@ -247,7 +247,7 @@ export class ConfigFileUtils {
         packageJsonPath,
         defaultValue
       );
-    } catch (_error) {
+    } catch {
       return defaultValue;
     }
   }

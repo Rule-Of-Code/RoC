@@ -50,7 +50,7 @@ export class RateLimitingAnalyzer {
             `${PathOperations.getBasename(file)}: HTTPS function missing CORS configuration`
           );
         }
-      } catch (_error) {
+      } catch {
         // Continue
       }
     }

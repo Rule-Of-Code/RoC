@@ -113,7 +113,7 @@ export class FeatureBranchProtectionLaw extends GitLawBase {
         ) {
           suggestions.push('Add branch naming validation to git hooks');
         }
-      } catch (_error) {
+      } catch {
         // Continue if hook can't be read
       }
     } else {
@@ -221,7 +221,7 @@ export class FeatureBranchProtectionLaw extends GitLawBase {
           );
         }
       }
-    } catch (_error) {
+    } catch {
       // Can't check current branch, repository might be in detached HEAD state
       suggestions.push(
         'Ensure you are working on a properly named feature branch'

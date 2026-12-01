@@ -95,7 +95,7 @@ export class ReviewGuidelinesAnalyzerValidation {
         );
         suggestions.push(messages.includeReviewSections);
       }
-    } catch (_error) {
+    } catch {
       // Skip if can't read file
     }
   }

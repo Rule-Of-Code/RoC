@@ -116,7 +116,7 @@ function checkScriptInPackageJson(
         ].join(' ');
         return patterns.some(pattern => pattern.test(scripts));
       }
-    } catch (_error) {
+    } catch {
       // Skip if can't read package.json
     }
   }
@@ -144,7 +144,7 @@ export function checkPackageJsonForCoverage(projectRoot: string): {
     const hasCoverageThresholds = !!jest?.coverageThreshold;
 
     return { hasCoverageConfig, hasCoverageThresholds };
-  } catch (_error) {
+  } catch {
     return { hasCoverageConfig: false, hasCoverageThresholds: false };
   }
 }

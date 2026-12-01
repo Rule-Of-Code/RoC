@@ -193,7 +193,7 @@ export class AuditCache {
         ...stored,
         results: new Map(Object.entries(stored.results ?? {})),
       };
-    } catch (error) {
+    } catch {
       // Cache read error, ignore
       return null;
     }
@@ -295,7 +295,7 @@ export class AuditCache {
       };
 
       FileUtils.writeFile(cachePath, JSON.stringify(cacheEntry, null, 2));
-    } catch (error) {
+    } catch {
       // Cache write error, ignore (non-critical)
       warnUser('Warning: Failed to write cache');
     }
@@ -310,7 +310,7 @@ export class AuditCache {
       if (FileUtils.exists(cachePath)) {
         FileUtils.deleteFile(cachePath);
       }
-    } catch (error) {
+    } catch {
       // Ignore errors
     }
   }

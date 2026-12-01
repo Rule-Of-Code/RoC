@@ -63,7 +63,7 @@ export class NxCommandsOnlyLaw extends AngularLawBase {
             );
           }
         });
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }
@@ -148,7 +148,7 @@ export class NxCommandsOnlyLaw extends AngularLawBase {
           results.push(fullPath);
         }
       }
-    } catch (_error) {
+    } catch {
       // Skip directories that can't be read
     }
   }

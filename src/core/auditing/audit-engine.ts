@@ -2076,7 +2076,7 @@ export class RuleOfCodeAuditor {
           dot: true,
         });
         files.push(...matches);
-      } catch (error) {
+      } catch {
         // Ignore glob errors
       }
     }

@@ -141,7 +141,7 @@ export class IncidentResponseProtocolLaw {
         try {
           const content = FileUtils.readFile(filePath, { encoding: 'utf8' });
           docsQuality = assessIncidentDocsQuality(content);
-        } catch (_error) {
+        } catch {
           docsQuality = 'basic';
         }
         break;
@@ -178,7 +178,7 @@ export class IncidentResponseProtocolLaw {
             hasEscalationProcedures = true;
             break;
           }
-        } catch (_error) {
+        } catch {
           // Skip files that can't be read
         }
       }
@@ -317,7 +317,7 @@ export class IncidentResponseProtocolLaw {
           if (contentChecker(content)) {
             return true;
           }
-        } catch (_error) {
+        } catch {
           // Skip files that can't be read
         }
       }

@@ -87,7 +87,7 @@ export class SecurityPolicyChecker {
         ) {
           return true;
         }
-      } catch (_error) {
+      } catch {
         // Skip if can't read .npmrc
       }
     }
@@ -139,7 +139,7 @@ export class SecurityPolicyChecker {
             return true;
           }
         }
-      } catch (_error) {
+      } catch {
         // Skip if can't parse package.json
       }
     }
@@ -236,7 +236,7 @@ export class SecurityPolicyChecker {
         packageJson as Record<string, unknown>,
         suggestions
       );
-    } catch (_error) {
+    } catch {
       return 0;
     }
   }

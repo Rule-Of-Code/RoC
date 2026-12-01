@@ -138,7 +138,7 @@ export class MergeConflictPreventionLaw extends GitLawBase {
               workflowContent.includes('merge') ||
               workflowContent.includes('rebase')
             );
-          } catch (_error) {
+          } catch {
             return false;
           }
         });
@@ -146,7 +146,7 @@ export class MergeConflictPreventionLaw extends GitLawBase {
         if (!hasConflictCheck) {
           suggestions.push('Add merge conflict detection to CI/CD workflows');
         }
-      } catch (_error) {
+      } catch {
         // Continue if workflows can't be read
       }
     }
@@ -218,7 +218,7 @@ export class MergeConflictPreventionLaw extends GitLawBase {
           'Configure diff tool for conflict analysis: git config diff.tool <tool-name>'
         );
       }
-    } catch (_error) {
+    } catch {
       // Continue if git config can't be read
     }
   }
@@ -249,7 +249,7 @@ export class MergeConflictPreventionLaw extends GitLawBase {
           'Configure file-specific merge strategies in .gitattributes'
         );
       }
-    } catch (_error) {
+    } catch {
       // Continue if .gitattributes can't be read
     }
   }
@@ -396,7 +396,7 @@ export class MergeConflictPreventionLaw extends GitLawBase {
           'Complete or abort the ongoing rebase: git rebase --continue or git rebase --abort'
         );
       }
-    } catch (_error) {
+    } catch {
       // Git command failed, continue without conflict check
     }
 

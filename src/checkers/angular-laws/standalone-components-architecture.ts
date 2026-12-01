@@ -173,7 +173,7 @@ export class StandaloneComponentsArchitectureLaw extends AngularLawBase {
             )} should define imports array`
           );
         }
-      } catch (_error) {
+      } catch {
         // Continue if file can't be read
       }
     }
@@ -218,7 +218,7 @@ export class StandaloneComponentsArchitectureLaw extends AngularLawBase {
             'Remove AppModule dependency and use standalone component bootstrap'
           );
         }
-      } catch (_error) {
+      } catch {
         // Continue if main.ts can't be read
       }
     }
@@ -245,7 +245,7 @@ export class StandaloneComponentsArchitectureLaw extends AngularLawBase {
             'Configure providers in app.config.ts for dependency injection'
           );
         }
-      } catch (_error) {
+      } catch {
         // Continue if config can't be read
       }
     }

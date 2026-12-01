@@ -68,7 +68,7 @@ export class UnitTestDataManagementAnalyzerService {
         }
 
         if (shared) sharedStateFiles.push(relative);
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }
@@ -138,7 +138,7 @@ export class UnitTestDataManagementAnalyzerService {
             `${PathOperations.getRelative(projectRoot, testFile)} (${used.join(', ')})`
           );
         }
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }
@@ -186,7 +186,7 @@ export class UnitTestDataManagementAnalyzerService {
             `${PathOperations.getRelative(projectRoot, testFile)} (${clients.join(', ')})`
           );
         }
-      } catch (_error) {
+      } catch {
         // Named by the law as unreadable (TestFileDiscovery.unreadable).
       }
     }
@@ -220,7 +220,7 @@ export class UnitTestDataManagementAnalyzerService {
         if (UnitTestDataManagementConstants.usesTestDataFactories(content)) {
           filesUsingFactories++;
         }
-      } catch (_error) {
+      } catch {
         // Skip files that can't be read
       }
     }

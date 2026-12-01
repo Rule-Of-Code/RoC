@@ -115,7 +115,7 @@ export function isFileFooterCurrent(
       return isFooterYearCurrent(footer);
     }
     return true;
-  } catch (_error) {
+  } catch {
     // Skip files that can't be read
     return true;
   }
@@ -134,7 +134,7 @@ export function validateFooterLinksInFile(
       return checkFooterLinks(footer, filePath);
     }
     return true;
-  } catch (_error) {
+  } catch {
     // Skip files that can't be read
     return true;
   }
@@ -155,7 +155,7 @@ export function fileMatchesTemplate(
       return footerPattern === templatePattern;
     }
     return true;
-  } catch (_error) {
+  } catch {
     // Skip files that can't be read
     return true;
   }

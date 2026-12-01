@@ -122,7 +122,7 @@ export class NgRxFileOrganizationValidationPatterns {
 
       // Validate separation of concerns
       this.validateSeparationOfConcerns(analysis, suggestions);
-    } catch (_error) {
+    } catch {
       // Skip directories that can't be read
     }
   }

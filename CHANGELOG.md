@@ -13,7 +13,9 @@ The law read `.listen(4010, '127.0.0.1')` inside a string literal (a test
 that keeps a mock server's source as a fixture) as a server bind. In JS/TS
 files a call form (`.listen(…)`, `host: '127.0.0.1'`, a `(('127.0.0.1', port))`
 tuple) now counts only where the call is code: it is still on its line once
-the TypeScript parser has blanked the string literals. A command-line flag
+the TypeScript parser has blanked the string literals; a multi-line block or
+HTML comment above the call keeps its line breaks, so the call is looked up
+on its own line. A command-line flag
 (`--host 127.0.0.1`, as in a Playwright `webServer.command` or a
 package.json script) and the localhost URLs are read as before. Without a
 loadable `typescript`, a JS/TS file with a call form is listed as not read

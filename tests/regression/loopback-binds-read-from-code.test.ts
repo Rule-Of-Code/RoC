@@ -11,6 +11,7 @@ import fs from 'fs';
 import path from 'path';
 
 import { TestServerLoopbackAddressMatchLaw } from '../../src/checkers/measurement-laws/test-server-loopback-address-match';
+import { CodeText } from '../../src/utils/code-text';
 import * as tsxSource from '../../src/utils/react/tsx-source';
 import { ctx, project, removeProjects } from '../checkers/toolkit-fixture';
 
@@ -70,6 +71,66 @@ describe('Test Server Loopback: a call form is a bind only where it is code', ()
     expect(result.violations).toEqual([
       expect.stringMatching(/^e2e\/serve\.ts:2: .* on port 4020/),
     ]);
+  });
+
+  // A multi-line block comment above the call must not shift the lines the
+  // call is looked up on: codeOnly keeps the line breaks a comment spans.
+  it('(b) a real .listen under a multi-line JSDoc is still a finding, on its own line', () => {
+    const result = run({
+      'tests/mock-api.ts': [
+        '/**',
+        ' * Mock API for the end-to-end tests.',
+        ' * Binds the loopback address only.',
+        ' */',
+        "import http from 'http';",
+        "http.createServer(() => {}).listen(4010, '127.0.0.1');",
+        '',
+      ].join('\n'),
+      'tests/env.ts': "export const apiUrl = 'http://localhost:4010/api';\n",
+    });
+    expect(result.violations).toEqual([
+      expect.stringMatching(/^tests\/mock-api\.ts:6: .* on port 4010/),
+    ]);
+  });
+
+  it('(b) a real host: "127.0.0.1" option after a /* */ block is still a finding, on its own line', () => {
+    const result = run({
+      'tests/mock2.ts': [
+        'const server = createServer();',
+        '/*',
+        '   started by the e2e setup',
+        '*/',
+        '',
+        'server.listen({',
+        "  host: '127.0.0.1',",
+        '  port: 4010,',
+        '});',
+        '',
+      ].join('\n'),
+      'tests/env.ts': "export const apiUrl = 'http://localhost:4010/api';\n",
+    });
+    expect(result.violations).toEqual([
+      expect.stringMatching(/^tests\/mock2\.ts:7: .* on port 4010/),
+    ]);
+  });
+
+  it('codeOnly keeps the line breaks of block and HTML comments', () => {
+    const source = [
+      '/**',
+      ' * a',
+      ' */',
+      'const a = 1; /* one',
+      'two */ const b = 2;',
+      '<!--',
+      '-->',
+      "const c = '3'; // end",
+      '',
+    ].join('\n');
+    const code = CodeText.codeOnly(source, 'file.ts', REPO).split('\n');
+    expect(code).toHaveLength(source.split('\n').length);
+    expect(code[3]).toMatch(/^const a = 1;\s*$/);
+    expect(code[4]).toMatch(/^\s*const b = 2;$/);
+    expect(code[7]).toMatch(/^const c = "";\s*$/);
   });
 
   it('(c) a --host 127.0.0.1 flag in a string (webServer.command) is still a finding', () => {

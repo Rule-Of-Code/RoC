@@ -23,11 +23,34 @@ import { parseInput } from './vue/vue-sfc';
  * helper in this codebase already makes, and the right one for a presence check.
  */
 export class CodeText {
+  private static readonly BLOCK_COMMENT = /\/\*[\s\S]*?\*\//g;
+  /** A line comment, not the `//` of a URL's `://`. */
+  private static readonly LINE_COMMENT = /(^|[^:])\/\/[^\n]*/g;
+  private static readonly HTML_COMMENT = /<!--[\s\S]*?-->/g;
+
   static stripComments(content: string): string {
     return content
-      .replace(/\/\*[\s\S]*?\*\//g, ' ') // block comments
-      .replace(/(^|[^:])\/\/[^\n]*/g, '$1') // line comments (not URL `://`)
-      .replace(/<!--[\s\S]*?-->/g, ' '); // HTML comments
+      .replace(this.BLOCK_COMMENT, ' ')
+      .replace(this.LINE_COMMENT, '$1')
+      .replace(this.HTML_COMMENT, ' ');
+  }
+
+  /** The line breaks in `text`, and nothing else. */
+  private static lineBreaks(text: string): string {
+    return (text.match(/\n/g) ?? []).join('');
+  }
+
+  /**
+   * As stripComments, but a block or HTML comment becomes a space followed
+   * by the line breaks it spans, so every line keeps its number. A line
+   * comment ends before its line break and needs nothing more.
+   */
+  private static stripCommentsKeepingLines(content: string): string {
+    const blank = (comment: string): string => ` ${this.lineBreaks(comment)}`;
+    return content
+      .replace(this.BLOCK_COMMENT, blank)
+      .replace(this.LINE_COMMENT, '$1')
+      .replace(this.HTML_COMMENT, blank);
   }
 
   /**
@@ -97,9 +120,12 @@ export class CodeText {
     let blanked = content;
     for (const [start, end] of ranges.reverse()) {
       // Keep the line breaks a literal spans, so later line numbers hold.
-      const newlines = (blanked.slice(start, end).match(/\n/g) ?? []).join('');
+      const newlines = this.lineBreaks(blanked.slice(start, end));
       blanked = `${blanked.slice(0, start)}""${newlines}${blanked.slice(end)}`;
     }
-    return this.stripComments(blanked);
+    // And the line breaks a comment spans: a caller reads the result line
+    // by line (Test Server Loopback Address Match looks a bind up on its
+    // line), and a multi-line JSDoc above would shift every later line.
+    return this.stripCommentsKeepingLines(blanked);
   }
 }

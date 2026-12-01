@@ -96,31 +96,59 @@ export class FlagGivenToProcess {
 
   private static isGiven(ts: typeof TS, node: TS.Node): boolean {
     const parent = node.parent;
-    if (ts.isPropertyAssignment(parent) && parent.initializer === node) {
-      return (
-        COMMAND_KEY.test(this.keyName(ts, parent.name)) ||
-        this.inScriptsObject(ts, parent)
-      );
+    if (ts.isPropertyAssignment(parent)) {
+      return this.isCommandProperty(ts, parent, node);
     }
-    if (ts.isCallExpression(parent)) {
-      return parent.arguments.includes(node as TS.Expression)
-        ? !this.isTestCall(ts, parent)
-        : false;
-    }
+    if (ts.isCallExpression(parent))
+      return this.isCallArgument(ts, parent, node);
     if (ts.isArrayLiteralExpression(parent)) {
-      const call = parent.parent;
       return (
-        ts.isCallExpression(call) &&
-        call.arguments.includes(parent) &&
-        !this.isTestCall(ts, call)
+        ts.isCallExpression(parent.parent) &&
+        this.isCallArgument(ts, parent.parent, parent)
       );
     }
-    if (ts.isVariableDeclaration(parent) && parent.initializer === node) {
-      return (
-        ts.isIdentifier(parent.name) && COMMAND_NAME.test(parent.name.text)
-      );
+    if (ts.isVariableDeclaration(parent)) {
+      return this.isCommandVariable(ts, parent, node);
     }
     return false;
+  }
+
+  /** The value of a command-like property, or of any key under `scripts`. */
+  private static isCommandProperty(
+    ts: typeof TS,
+    property: TS.PropertyAssignment,
+    node: TS.Node
+  ): boolean {
+    if (property.initializer !== node) return false;
+    return (
+      COMMAND_KEY.test(this.keyName(ts, property.name)) ||
+      this.inScriptsObject(ts, property)
+    );
+  }
+
+  /** An argument of a call that does not declare a test or a suite. */
+  private static isCallArgument(
+    ts: typeof TS,
+    call: TS.CallExpression,
+    node: TS.Node
+  ): boolean {
+    return (
+      call.arguments.includes(node as TS.Expression) &&
+      !this.isTestCall(ts, call)
+    );
+  }
+
+  /** The initializer of a variable named like a command. */
+  private static isCommandVariable(
+    ts: typeof TS,
+    declaration: TS.VariableDeclaration,
+    node: TS.Node
+  ): boolean {
+    return (
+      declaration.initializer === node &&
+      ts.isIdentifier(declaration.name) &&
+      COMMAND_NAME.test(declaration.name.text)
+    );
   }
 
   /** A property of an object that is the value of a `scripts` key. */

@@ -28,7 +28,11 @@ const run = (files: Record<string, string>) =>
 
 describe('Test Server Loopback: a flag in JS/TS is a bind only where a process is given it', () => {
   it.each([
-    ['a comment', `/**\n * Start it with ${FLAG}.\n */\nexport const a = 1;\n`],
+    [
+      'a JSDoc comment',
+      `/**\n * Start it with ${FLAG}.\n */\nexport const a = 1;\n`,
+    ],
+    ['a line comment', `// uvicorn app:app ${FLAG}\nexport const a = 1;\n`],
     [
       'the title of a test',
       `it('reads ${FLAG} as a flag', () => {\n  expect(1).toBe(1);\n});\n`,
@@ -49,18 +53,17 @@ describe('Test Server Loopback: a flag in JS/TS is a bind only where a process i
     expect(run({ 'e2e/fixture.ts': source }).violations).toEqual([]);
   });
 
+  // The law judges the call by its name; an import line is not part of the
+  // verdict, so the fixtures leave it out.
   it.each([
     [
       "Playwright's webServer.command, as a template literal",
       `export default defineConfig({\n  webServer: { command: \`uvicorn app:app ${FLAG}\` },\n});\n`,
     ],
-    [
-      'an execSync argument',
-      `import { execSync } from 'child_process';\nexecSync('uvicorn app:app ${FLAG}');\n`,
-    ],
+    ['an execSync argument', `execSync('uvicorn app:app ${FLAG}');\n`],
     [
       'a spawn argument list',
-      `import { spawn } from 'child_process';\nspawn('sh', ['-c', 'uvicorn app:app ${FLAG}']);\n`,
+      `spawn('sh', ['-c', 'uvicorn app:app ${FLAG}']);\n`,
     ],
     [
       'a cmd variable built with +',

@@ -58,6 +58,11 @@ module.exports = {
           noImplicitThis: true,
           noUnusedLocals: false, // Let ESLint handle this
           noUnusedParameters: false, // Let ESLint handle this
+          // Coverage is mapped to the TypeScript source. Without a source
+          // map it was read from the compiled JS: the compiler's helpers for
+          // `import * as` (__createBinding, __importStar) counted as
+          // uncovered functions, and line numbers were the JS file's.
+          sourceMap: true,
         },
       },
     ],

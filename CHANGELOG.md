@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🐛 Fixed — Test Server Loopback Address Match reads a JS/TS flag only where a process is given it (#559)
+
+A command-line flag (`--host 127.0.0.1`) was read anywhere in a file. In a
+JS/TS file that included a comment, the title of a test and a line of a
+fixture, so a test of the law itself was reported as a server bind. In JS/TS
+a flag now counts only where its string is given to a process: the value of
+a command-like property (`command`, `cmd`, `script(s)`, `start`, `serve`,
+`server`, `run`, `exec`, or any value under `scripts`), an argument of a call
+other than a test or suite declaration (`execSync('…')`, `spawn('sh', ['-c',
+'…'])`), or the initializer of a command-like variable (`const cmd = '…'`).
+Strings joined with `+` and template literals count as one string.
+package.json scripts, shell, YAML, Python and other files are read as before.
+
+Without a loadable `typescript`, a JS/TS file with a flag is now listed as
+not read instead of judged on its raw text, as its call forms already were:
+the parser is what tells a command from a fixture.
+
 ### 🐛 Fixed — Test Server Loopback Address Match reads a server bind from code, not from a string (#559)
 
 The law read `.listen(4010, '127.0.0.1')` inside a string literal (a test

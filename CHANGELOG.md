@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🐛 Fixed — Unit Test Quality judges each test file on its own, whatever was read before it (#559)
+
+The async checks of Unit Test Quality used global regexes with `.test()`.
+A match in one test file left the search offset behind, and the next file
+was searched from there: an async test near the start of a shorter file was
+missed, and with it that file's async findings (for example "Mixing
+async/await with done() callback"). The result depended on the order in
+which files were read. The patterns are no longer global.
+
+The structure analysis had the same flag on its `let x;` / `var x;`
+patterns, counted an `afterEach` hook as shared state, and read the setup
+text `jest.fn()` as a regex (so `jest.fn` or `jestXfn` counted as one).
+These are fixed too; the structure analysis does not produce Unit Test
+Quality findings, so no verdict changes from them.
+
 ### 🐛 Fixed — Test Server Loopback Address Match reads a server bind from code, not from a string (#559)
 
 The law read `.listen(4010, '127.0.0.1')` inside a string literal (a test

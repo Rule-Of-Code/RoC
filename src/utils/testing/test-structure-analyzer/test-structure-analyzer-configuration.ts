@@ -76,11 +76,12 @@ export class TestStructureAnalyzerConfiguration {
   } as const;
 
   /**
-   * Shared state patterns
+   * Shared state patterns. The two declarations are not global regexes:
+   * they are used with `.test()`, file after file.
    */
   static readonly SHARED_STATE_PATTERNS = {
-    LET_VARIABLE: /let\s+\w+;/g,
-    VAR_VARIABLE: /var\s+\w+;/g,
+    LET_VARIABLE: /let\s+\w+;/,
+    VAR_VARIABLE: /var\s+\w+;/,
     BEFORE_EACH_HOOK: 'beforeEach',
     AFTER_EACH_HOOK: 'afterEach',
   } as const;
@@ -205,12 +206,16 @@ export class TestStructureAnalyzerConfiguration {
   }
 
   /**
-   * Check if content has shared state
+   * Check if content has shared state: a bare `let x;` / `var x;` that no
+   * beforeEach resets. The hooks are not shared state themselves; an
+   * afterEach is cleanup.
    */
   static hasSharedState(content: string): boolean {
+    const { LET_VARIABLE, VAR_VARIABLE, BEFORE_EACH_HOOK } =
+      this.SHARED_STATE_PATTERNS;
     return (
-      this.containsAnyPattern(content, this.SHARED_STATE_PATTERNS) &&
-      !content.includes(this.SHARED_STATE_PATTERNS.BEFORE_EACH_HOOK)
+      (LET_VARIABLE.test(content) || VAR_VARIABLE.test(content)) &&
+      !content.includes(BEFORE_EACH_HOOK)
     );
   }
 
@@ -281,10 +286,12 @@ export class TestStructureAnalyzerConfiguration {
   }
 
   /**
-   * Get setup pattern count for a block (RULE 1: Centralized, RULE 2: Helper method)
+   * How many times a setup pattern is written in a block. The pattern is
+   * text (`jest.fn()`, `new `), counted as written: read as a regex, the
+   * `.` of `jest.fn()` matched any character and `()` matched nothing.
    */
   static countSetupPatterns(block: string, setupPattern: string): number {
-    return (block.match(new RegExp(setupPattern, 'g')) ?? []).length;
+    return block.split(setupPattern).length - 1;
   }
 
   /**

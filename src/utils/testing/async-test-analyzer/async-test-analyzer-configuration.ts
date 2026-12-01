@@ -24,17 +24,19 @@ interface RecommendationDetectionConfig {
 
 export class AsyncTestAnalyzerConfiguration {
   /**
-   * Core async detection patterns (RULE 1: Centralized pattern definitions)
+   * Core async detection patterns (RULE 1: Centralized pattern definitions).
+   * Not global: they are used with `.test()` on file after file, and a
+   * global regex would start each search where the last match ended.
    */
   static readonly ASYNC_TEST_PATTERNS = {
-    ASYNC_FUNCTION_IN_IT: /it\s*\([^,]*,\s*async\s*\(/g,
-    ASYNC_FUNCTION_IN_TEST: /test\s*\([^,]*,\s*async\s*\(/g,
-    DONE_CALLBACK: /done\s*\)\s*=>/g,
-    PROMISE_THEN: /\.then\(/g,
-    AWAIT_KEYWORD: /await\s+/g,
-    PROMISE_CONSTRUCTOR: /Promise\./g,
-    SET_TIMEOUT: /setTimeout\(/g,
-    SET_INTERVAL: /setInterval\(/g,
+    ASYNC_FUNCTION_IN_IT: /it\s*\([^,]*,\s*async\s*\(/,
+    ASYNC_FUNCTION_IN_TEST: /test\s*\([^,]*,\s*async\s*\(/,
+    DONE_CALLBACK: /done\s*\)\s*=>/,
+    PROMISE_THEN: /\.then\(/,
+    AWAIT_KEYWORD: /await\s+/,
+    PROMISE_CONSTRUCTOR: /Promise\./,
+    SET_TIMEOUT: /setTimeout\(/,
+    SET_INTERVAL: /setInterval\(/,
   } as const;
 
   /**

@@ -1,3 +1,4 @@
+import * as tsxSource from '../../../src/utils/react/tsx-source';
 import { ModuleBindings } from '../../../src/utils/testing/module-bindings';
 
 /** #552 — which module-scope bindings a test file's tests share. */
@@ -101,5 +102,35 @@ describe('ModuleBindings.shared', () => {
   it('keeps its exported patterns stateless', () => {
     expect(ModuleBindings.MODULE_LET.global).toBe(false);
     expect(ModuleBindings.MODULE_VAR.global).toBe(false);
+  });
+
+  it('does not name const, exported or declared bindings', () => {
+    expect(
+      ModuleBindings.shared(
+        lines(
+          'const limit = 5;',
+          'export let shared = 1;',
+          'declare let injected: number;',
+          'let calls = 0;'
+        )
+      )
+    ).toEqual(['calls']);
+  });
+
+  it('names nothing when the column-0 let is inside a template string', () => {
+    expect(
+      ModuleBindings.shared(lines('const fixture = `', 'let inner = 1;', '`;'))
+    ).toEqual([]);
+  });
+
+  it('names nothing when no TypeScript parser can be loaded', () => {
+    // No fixture can make RoC's own `typescript` unresolvable, so the loader
+    // is made to answer as it does on a machine without one.
+    const spy = jest.spyOn(tsxSource, 'loadTypeScript').mockReturnValue(null);
+    try {
+      expect(ModuleBindings.shared(lines('let calls = 0;'))).toEqual([]);
+    } finally {
+      spy.mockRestore();
+    }
   });
 });

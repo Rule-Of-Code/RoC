@@ -2,10 +2,6 @@
  * AsyncTestAnalyzer, read through the public testing barrel: what it reports
  * for the async shape of a test file. Unit Test Quality calls
  * `analyzeAsyncPatterns` on every test file it reads.
- *
- * Each async fixture matches at least two of the async detection patterns, so
- * its answer does not depend on which fixture an earlier test analysed (the
- * patterns are global regexes that keep a `lastIndex` between calls).
  */
 import {
   AsyncTestAnalyzer,

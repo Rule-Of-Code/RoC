@@ -21,9 +21,12 @@
  * a `(('127.0.0.1', port))` tuple) is a bind only where the call is code: it
  * is still on its line once the TypeScript parser has blanked the string
  * literals. A test that keeps a server's source as a fixture string does not
- * bind anything. A command-line flag lives in a string by nature and is read
- * wherever it is. Without a loadable `typescript`, such a file is listed as
- * not read (#427).
+ * bind anything. A command-line flag (`--host 127.0.0.1`) in a JS/TS file is
+ * a bind only where its string is given to a process — a `command` value, a
+ * call argument, a `cmd` variable (FlagGivenToProcess) — not in a comment, a
+ * test title or a fixture line. In other files (package.json scripts, shell,
+ * YAML, Python) a flag is read wherever it is. Without a loadable
+ * `typescript`, a JS/TS file with a bind is listed as not read (#427).
  */
 
 import type {
@@ -38,6 +41,7 @@ import {
 } from '../../utils/react/tsx-source';
 import { withViolationDetails } from '../../utils/violation-details';
 import { LawBase } from '../law-base';
+import { FlagGivenToProcess } from './flag-given-to-process';
 import { readProjectFiles, type TextFile } from './project-text-files';
 
 /** The files whose call forms are read from code, through the TypeScript parser. */
@@ -210,9 +214,11 @@ export class TestServerLoopbackAddressMatchLaw extends LawBase {
   }
 
   /**
-   * The binds of a file, with a JS/TS call form kept only where the call is
-   * code. A file that needs the parser and cannot have it is listed in
-   * `unread`, and keeps only its flag binds.
+   * The binds of a file. In JS/TS a call form is kept only where the call is
+   * code, and a flag only where its string is given to a process. A JS/TS
+   * file with a bind that cannot have the parser is listed in `unread` and
+   * gives no bind: without the parser neither can be told apart from a
+   * fixture string.
    */
   private static codeBinds(
     file: TextFile,
@@ -220,23 +226,53 @@ export class TestServerLoopbackAddressMatchLaw extends LawBase {
     unread: string[]
   ): Bind[] {
     const found = this.binds(file);
-    if (!JS_TS.test(file.rel) || found.every(bind => bind.form === null)) {
-      return found;
-    }
-    if (!loadTypeScript(projectRoot)) {
+    if (!JS_TS.test(file.rel) || found.length === 0) return found;
+    const ts = loadTypeScript(projectRoot);
+    if (!ts) {
       unread.push(
         `${file.rel}: ${parserUnavailable(projectRoot, 'its server binds')}`
       );
-      return found.filter(bind => bind.form === null);
+      return [];
     }
     const code = CodeText.codeOnly(file.content, file.rel, projectRoot).split(
       /\r?\n/
     );
-    return found.filter(
-      bind =>
-        bind.form === null ||
-        CALL_IN_CODE[bind.form].test(code[bind.line - 1] ?? '')
+    const flags = this.flagOffsets(file.content, found);
+    const given = FlagGivenToProcess.givenOffsets(ts, file.content, file.rel, [
+      ...flags.values(),
+    ]);
+    return found.filter(bind =>
+      bind.form === null
+        ? given.has(flags.get(bind.line) ?? -1)
+        : CALL_IN_CODE[bind.form].test(code[bind.line - 1] ?? '')
     );
+  }
+
+  /** Where the flag of each flag bind starts in the file, by its line. */
+  private static flagOffsets(
+    content: string,
+    binds: readonly Bind[]
+  ): Map<number, number> {
+    const lineStarts = [0];
+    for (
+      let i = content.indexOf('\n');
+      i >= 0;
+      i = content.indexOf('\n', i + 1)
+    ) {
+      lineStarts.push(i + 1);
+    }
+    const offsets = new Map<number, number>();
+    for (const bind of binds) {
+      if (bind.form !== null) continue;
+      const start = lineStarts[bind.line - 1] ?? 0;
+      const text = content.slice(
+        start,
+        lineStarts[bind.line] ?? content.length
+      );
+      const flag = FLAG_BIND.exec(text);
+      if (flag) offsets.set(bind.line, start + flag.index);
+    }
+    return offsets;
   }
 
   /** The port a line binds 127.0.0.1 on: a string, null when it is not a literal, undefined when the line binds nothing. */

@@ -102,6 +102,52 @@ export class TestFileReading {
     return (content.match(SILENCED_OUTPUT) ?? []).length;
   }
 
+  /**
+   * How many `jest.mock('../…')` calls the file's code makes: a module from
+   * a parent directory, with no factory. Read from the syntax tree, so a
+   * `jest.mock('../x')` written inside a fixture string is not one (#559);
+   * the forms counted are the ones the text pattern counted before.
+   */
+  static internalMocks(
+    ts: typeof TS,
+    content: string,
+    fileName: string
+  ): number {
+    const source = ts.createSourceFile(
+      fileName,
+      content,
+      ts.ScriptTarget.Latest,
+      true
+    );
+    let count = 0;
+    const visit = (node: TS.Node): void => {
+      if (this.isInternalMock(ts, node)) count++;
+      ts.forEachChild(node, visit);
+    };
+    visit(source);
+    return count;
+  }
+
+  /**
+   * `jest.mock('../…')`: one argument, a quoted string from a parent
+   * directory. A template literal or a factory is not counted, as the text
+   * pattern did not count them.
+   */
+  private static isInternalMock(ts: typeof TS, node: TS.Node): boolean {
+    if (!ts.isCallExpression(node) || node.arguments.length !== 1) return false;
+    const callee = node.expression;
+    const [specifier] = node.arguments;
+    return (
+      ts.isPropertyAccessExpression(callee) &&
+      ts.isIdentifier(callee.expression) &&
+      callee.expression.text === 'jest' &&
+      callee.name.text === 'mock' &&
+      specifier !== undefined &&
+      ts.isStringLiteral(specifier) &&
+      specifier.text.startsWith('../')
+    );
+  }
+
   /** package.json's `jest` key, read as data. */
   private static packageJestResetsMocks(projectRoot: string): boolean {
     const file = PathOperations.join(projectRoot, 'package.json');

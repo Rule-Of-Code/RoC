@@ -156,6 +156,7 @@ export class UnitTestQualityLaw extends TestingLawBase {
                   file
                 ),
                 runnerResetsMocks,
+                internalMocks: TestFileReading.internalMocks(ts, content, file),
               }
             : null
         );

@@ -13,7 +13,11 @@ import { TestNetworkClients } from './test-network-clients';
  * Maps detection logic to issue messages for configuration-driven iteration
  */
 interface MockingIssueDetectionConfig {
-  checker: (content: string) => boolean;
+  /**
+   * `counts` holds what the syntax tree counted (TestFileReading); a check
+   * that uses it reads code, so it is not run without the parser.
+   */
+  checker: (content: string, counts: { internalMocks: number }) => boolean;
   message: string;
   /**
    * The checker reads the file's CODE (CodeText.codeOnly), not its text: a
@@ -41,7 +45,6 @@ export class TestCoverageAnalyzerConfiguration {
   static readonly INTERNAL_MOCKS_THRESHOLD = 3; // Max internal mocks before flagging as excessive
   static readonly MOCK_PATTERN_MULTIPLIER =
     /jest\.fn\(|mockImplementation|mockReturnValue/g;
-  static readonly INTERNAL_MOCK_PATTERN = /jest\.mock\s*\(['"]\.\.\/.*?['"]\)/g;
 
   /** Edge-case vocabulary: titles and bodies (TestEdgeCases). */
   static readonly EDGE_CASE_PATTERNS = TestEdgeCases.TITLE_PATTERNS;
@@ -137,11 +140,13 @@ export class TestCoverageAnalyzerConfiguration {
         excusedByMockReset: true,
       },
       {
-        checker: (content: string): boolean => {
+        // Read from the code (#559): `jest.fn()` and `it(` written inside a
+        // fixture string are the input of a test, not its mocks or tests.
+        checker: (code: string): boolean => {
           const mockCount =
-            TestCoverageAnalyzerConfiguration.countMockPatterns(content);
+            TestCoverageAnalyzerConfiguration.countMockPatterns(code);
           const testCount =
-            TestCoverageAnalyzerConfiguration.countTestBlocks(content);
+            TestCoverageAnalyzerConfiguration.countTestBlocks(code);
           return (
             mockCount >
             testCount *
@@ -151,6 +156,7 @@ export class TestCoverageAnalyzerConfiguration {
         message:
           TestCoverageAnalyzerConfiguration.MOCKING_ISSUE_MESSAGES
             .EXCESSIVE_MOCKING,
+        readsCode: true,
       },
       {
         // A CALL, not the substring "http" anywhere in the file. `includes('http')`
@@ -168,19 +174,16 @@ export class TestCoverageAnalyzerConfiguration {
         readsCode: true,
       },
       {
-        checker: (content: string): boolean => {
-          const internalMocks = content.match(
-            TestCoverageAnalyzerConfiguration.INTERNAL_MOCK_PATTERN
-          );
-          return (
-            internalMocks != null &&
-            internalMocks.length >
-              TestCoverageAnalyzerConfiguration.INTERNAL_MOCKS_THRESHOLD
-          );
-        },
+        // Counted from the syntax tree (#559): the module path is a string,
+        // so the code with its strings blanked cannot show it, and the text
+        // would count a `jest.mock('../x')` written inside a fixture.
+        checker: (_code: string, counts): boolean =>
+          counts.internalMocks >
+          TestCoverageAnalyzerConfiguration.INTERNAL_MOCKS_THRESHOLD,
         message:
           TestCoverageAnalyzerConfiguration.MOCKING_ISSUE_MESSAGES
             .EXCESSIVE_INTERNAL_MOCKING,
+        readsCode: true,
       },
     ];
 

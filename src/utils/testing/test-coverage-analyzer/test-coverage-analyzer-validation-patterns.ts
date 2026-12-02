@@ -13,6 +13,8 @@ export interface CodeReading {
   callsWithInput: boolean;
   /** The project's runner resets mocks between tests. */
   runnerResetsMocks: boolean;
+  /** `jest.mock('../…')` calls in the code (TestFileReading.internalMocks). */
+  internalMocks: number;
 }
 
 /**
@@ -39,7 +41,8 @@ export class TestCoverageAnalyzerValidationPatterns {
       // to read (no parser): the caller says the file was not read (#427).
       const subject = config.readsCode ? (reading?.code ?? null) : content;
       if (config.excusedByMockReset && reading?.runnerResetsMocks) continue;
-      if (subject !== null && config.checker(subject)) {
+      const counts = { internalMocks: reading?.internalMocks ?? 0 };
+      if (subject !== null && config.checker(subject, counts)) {
         issues.push(config.message);
       }
     }
@@ -115,6 +118,7 @@ export class TestCoverageAnalyzerValidationPatterns {
       networkClients: TestNetworkClients.imported(ts, content, fileName),
       callsWithInput: TestFileReading.callsWithInput(ts, content, fileName),
       runnerResetsMocks: TestFileReading.runnerResetsMocks(root),
+      internalMocks: TestFileReading.internalMocks(ts, content, fileName),
     };
   }
 

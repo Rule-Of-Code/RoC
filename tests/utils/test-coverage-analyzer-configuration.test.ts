@@ -30,12 +30,6 @@ describe('TestCoverageAnalyzerConfiguration', () => {
         TestCoverageAnalyzerConfiguration.MOCK_PATTERN_MULTIPLIER
       ).toBeDefined();
     });
-
-    it('should have INTERNAL_MOCK_PATTERN regex', () => {
-      expect(
-        TestCoverageAnalyzerConfiguration.INTERNAL_MOCK_PATTERN
-      ).toBeDefined();
-    });
   });
 
   describe('EDGE_CASE_PATTERNS', () => {

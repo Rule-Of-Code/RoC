@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🐛 Fixed — Unit Test Quality's excessive-mocking checks read the code, not fixture strings (#559)
+
+"Excessive mocking detected" and "Excessive mocking of internal modules"
+counted `jest.fn()`, `it(` and `jest.mock('../…')` in the raw text of a test
+file, so a test that keeps such code in fixture strings (the input of a
+detector) was told it mocks too much. The mock-to-test ratio is now counted
+on the code with its strings blanked, and the internal mocks from the syntax
+tree, with the same thresholds. The forms counted are the ones the text
+pattern counted: `jest.mock('../x')` or `jest.mock("../x")` with no factory.
+A factory call is not counted, as before; the text pattern also matched one
+by accident when a later string on the same line ended in `')`
+(`jest.mock('../x', () => mod('y'))`), which no longer happens. Without a
+loadable `typescript` both checks are not run, as the other code checks.
+
 ### 🐛 Fixed — Unit Test Quality judges each test file on its own, whatever was read before it (#559)
 
 The async checks of Unit Test Quality used global regexes with `.test()`.

@@ -2,10 +2,6 @@
  * TestStructureAnalyzer, read through the public testing barrel on real test
  * files: describe blocks, test names, assertions, repeated setup, teardown and
  * shared state. Unit Test Quality calls `analyzeTestFile` on every test file.
- *
- * The shared-state fixture declares both a `let` and a `var` at the top, so
- * its answer does not depend on an earlier call (the patterns are global
- * regexes that keep a `lastIndex` between calls).
  */
 import fs from 'fs';
 import path from 'path';

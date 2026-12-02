@@ -351,20 +351,32 @@ describe('TestCoverageAnalyzerConfiguration', () => {
       ).toBe(4);
     });
 
+    // What the syntax tree counted; these checks do not use it.
+    const NO_COUNTS = { internalMocks: 0 };
+
     it('should detect mocks without cleanup', () => {
       const config =
         TestCoverageAnalyzerConfiguration.MOCKING_ISSUE_DETECTION_CONFIGS[0]!;
-      expect(config.checker('jest.fn()')).toBe(true);
-      expect(config.checker('jest.fn(); mockClear()')).toBe(false);
+      expect(config.checker('jest.fn()', NO_COUNTS)).toBe(true);
+      expect(config.checker('jest.fn(); mockClear()', NO_COUNTS)).toBe(false);
     });
 
     it('should detect unmocked HTTP calls', () => {
       const config =
         TestCoverageAnalyzerConfiguration.MOCKING_ISSUE_DETECTION_CONFIGS[2]!;
-      expect(config.checker('fetch("http://api.example.com")')).toBe(true);
-      expect(config.checker('mock fetch("http://api.example.com")')).toBe(
-        false
+      expect(config.checker('fetch("http://api.example.com")', NO_COUNTS)).toBe(
+        true
       );
+      expect(
+        config.checker('mock fetch("http://api.example.com")', NO_COUNTS)
+      ).toBe(false);
+    });
+
+    it('should count internal mocks from what the syntax tree counted', () => {
+      const config =
+        TestCoverageAnalyzerConfiguration.MOCKING_ISSUE_DETECTION_CONFIGS[3]!;
+      expect(config.checker('', { internalMocks: 4 })).toBe(true);
+      expect(config.checker('', { internalMocks: 3 })).toBe(false);
     });
 
     it('each config should have checker and message', () => {

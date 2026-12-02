@@ -32,6 +32,7 @@ const reading = (
   networkClients: [],
   callsWithInput: false,
   runnerResetsMocks: false,
+  internalMocks: 0,
   ...extra,
 });
 
@@ -174,16 +175,17 @@ describe('TestCoverageAnalyzerValidationPatterns.detectMockingIssues', () => {
     ].join('\n');
     const one = "jest.mock('../a');\nit('one', () => {});";
 
+    // The count is what the parser read of the file (TestFileReading).
     expect(
       TestCoverageAnalyzerValidationPatterns.detectMockingIssues(
         many,
-        reading(many)
+        reading(many, { internalMocks: 4 })
       )
     ).toEqual([MOCKING.EXCESSIVE_INTERNAL_MOCKING]);
     expect(
       TestCoverageAnalyzerValidationPatterns.detectMockingIssues(
         one,
-        reading(one)
+        reading(one, { internalMocks: 1 })
       )
     ).toEqual([]);
   });
